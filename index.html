@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>Matheus Ortiz Fitness • CyberHUD v4.3</title>
+    <title>Matheus Ortiz Fitness • CyberHUD v4.6</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="icon-512.jpg" />
     <meta name="theme-color" content="#04070d" />
@@ -26,13 +26,12 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="tkd.css" />
-    <link rel="stylesheet" href="iphone-polish.css?v=4.3.0" />
+    <link rel="stylesheet" href="iphone-polish.css?v=4.6.0" />
   </head>
   <body>
     <div class="scanline"></div>
     <div id="toast">SÉRIE COMPUTADA ✓</div>
 
-    <!-- CABEÇALHO PRINCIPAL (APENAS NA HOME/TKD/DIETA/EVOLUÇÃO) -->
     <header id="mainHeader">
       <div class="logo-container">
         <svg class="dumbbell-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -42,17 +41,14 @@
         </svg>
         <h1>Matheus Ortiz <span>Fitness</span></h1>
       </div>
-      <div class="subtitle">CyberHUD v4.3 // Cloud Sync v4</div>
+      <div class="subtitle">CyberHUD v4.6 • ABCDE // Cloud Sync</div>
     </header>
 
-    <!-- TELA 1: MENU DE TREINOS -->
     <div id="homeScreen" class="app-screen active">
       <div class="menu-list" id="menuList"></div>
     </div>
 
-    <!-- TELA TKD: TAEKWONDO (GRADUAÇÃO, TÉCNICAS & EVOLUÇÃO) -->
     <div id="tkdScreen" class="app-screen">
-      <!-- ARENA DE COMBATE BANNER COM BONECOS AZUL/VERMELHO + 태권도 TAEKWONDO -->
       <div class="tkd-banner-arena" role="img" aria-label="태권도 Taekwondo">
         <img
           src="tkd-banner.jpg"
@@ -233,7 +229,6 @@
       </div>
     </div>
 
-    <!-- TELA 2: DIETA & NUTRIÇÃO -->
     <div id="dietScreen" class="app-screen">
       <div class="dash-section-card">
         <div class="dash-section-title">🥗 METAS & RECOMPOSIÇÃO</div>
@@ -338,7 +333,6 @@
       </div>
     </div>
 
-    <!-- TELA 3: EVOLUÇÃO, CHECK-IN GYMRATS, MEDIDAS & BACKUP -->
     <div id="dashboardScreen" class="app-screen">
       <div class="dash-stats-grid three-cols" id="dashStatsGrid"></div>
       <div class="dash-section-card" id="cloudSyncCard">
@@ -594,7 +588,6 @@
       </div>
     </div>
 
-    <!-- TELA 4: TREINO ATIVO -->
     <div id="workoutScreen" class="app-screen">
       <div class="workout-hud-header">
         <div class="workout-nav-row">
@@ -615,7 +608,6 @@
       <div class="workout-container" id="workoutView"></div>
     </div>
 
-    <!-- DOCK INFERIOR FLUTUANTE (TIMER DE DESCANSO) -->
     <div class="floating-dock" id="floatingDock">
       <div class="dock-inner">
         <div class="mini-timer-bar">
@@ -631,7 +623,6 @@
       </div>
     </div>
 
-    <!-- BOTTOM NAV HOME -->
     <div class="main-nav-container" id="mainNavContainer">
       <div
         class="nav-tab active"
@@ -686,7 +677,6 @@
       </div>
     </div>
 
-    <!-- MODAIS -->
     <div class="modal-overlay" id="historyModal">
       <div class="modal-content">
         <div class="modal-header">
@@ -837,7 +827,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-    <script src="script.js?v=4.0.0"></script>
+    <script src="script.js?v=4.6.0"></script>
     <script src="tkd.js"></script>
 
     <input
