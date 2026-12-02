@@ -1692,8 +1692,6 @@ function goHome() {
   setTimeout(() => {
     workoutScreen.style.display = "none";
     mainHeader.style.display = "block";
-    mainHeader.style.visibility = "visible";
-    mainHeader.style.opacity = "1";
     homeScreen.style.display = "flex";
     navContainer.style.display = "grid";
 
@@ -1704,11 +1702,10 @@ function goHome() {
 
     initApp();
 
-    // Resetar scroll imediatamente e no próximo frame para corrigir bug de viewport/repaint no iOS PWA
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-    void mainHeader.offsetHeight;
+    homeScreen.scrollTop = 0;
 
     requestAnimationFrame(() => {
       window.scrollTo(0, 0);
