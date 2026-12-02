@@ -1681,23 +1681,40 @@ function openDay(k) {
 }
 
 function goHome() {
-  document.getElementById("workoutScreen").classList.remove("active");
+  const workoutScreen = document.getElementById("workoutScreen");
+  const mainHeader = document.getElementById("mainHeader");
+  const homeScreen = document.getElementById("homeScreen");
+  const navContainer = document.getElementById("mainNavContainer");
+
+  workoutScreen.classList.remove("active");
   document.getElementById("floatingDock").style.display = "none";
 
   setTimeout(() => {
-    document.getElementById("workoutScreen").style.display = "none";
-    document.getElementById("mainHeader").style.display = "block";
-    document.getElementById("homeScreen").style.display = "flex";
-    document.getElementById("mainNavContainer").style.display = "grid";
+    workoutScreen.style.display = "none";
+    mainHeader.style.display = "block";
+    mainHeader.style.visibility = "visible";
+    mainHeader.style.opacity = "1";
+    homeScreen.style.display = "flex";
+    navContainer.style.display = "grid";
+
     document
       .querySelectorAll(".nav-tab")
       .forEach((t) => t.classList.remove("active"));
     document.getElementById("tabTreinos").classList.add("active");
+
     initApp();
-    setTimeout(
-      () => document.getElementById("homeScreen").classList.add("active"),
-      10,
-    );
+
+    // Resetar scroll imediatamente e no próximo frame para corrigir bug de viewport/repaint no iOS PWA
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    void mainHeader.offsetHeight;
+
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      homeScreen.classList.add("active");
+    });
+
     stopTimer();
   }, 150);
 }
