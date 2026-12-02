@@ -1,17 +1,18 @@
 const workoutData = {
   TREINO_A: {
     dayName: "Treino A",
-    region: "PUSH (PEITO, TRÍCEPS E CORE)",
-    cardio: { type: "Escada", time: 11, kcal: 100 },
+    region: "PUSH (PEITO, OMBRO LAT., TRÍCEPS E CORE)",
+    cardio: { type: "Escada", time: 15, kcal: 130 },
     exercises: [
       {
         name: "Supino Reto Barra",
         img: "img/supino-reto.png",
         hasPlates: true,
         sets: [
-          { kg: 60, reps: 10 },
-          { kg: 65, reps: 10 },
-          { kg: 70, reps: 10 },
+          { kg: 60, reps: 8 },
+          { kg: 65, reps: 8 },
+          { kg: 70, reps: 8 },
+          { kg: 70, reps: 6 },
         ],
       },
       {
@@ -33,37 +34,47 @@ const workoutData = {
         ],
       },
       {
-        name: "Tríceps Polia (Barra V)",
-        img: "img/triceps-barra-v.png",
+        name: "Elevação Lateral Polia",
+        img: "img/elevacao-lateral-polia.png",
         sets: [
-          { kg: 60, reps: 10 },
-          { kg: 66, reps: 10 },
-          { kg: 70, reps: 10 },
+          { kg: 10, reps: 12 },
+          { kg: 10, reps: 12 },
+          { kg: 10, reps: 10 },
+          { kg: 10, reps: 10 },
         ],
       },
       {
         name: "Tríceps Francês Unilateral Polia",
         img: "img/triceps-frances-unilateral.png",
         sets: [
-          { kg: 15, reps: 12 },
           { kg: 15, reps: 10 },
-          { kg: 20, reps: 10 },
+          { kg: 15, reps: 10 },
+          { kg: 20, reps: 8 },
         ],
       },
       {
-        name: "Abd. Infra Solo (Colchonete)",
-        img: "img/abd-infra-solo.png",
+        name: "Tríceps Polia (Barra V)",
+        img: "img/triceps-barra-v.png",
         sets: [
-          { kg: 0, reps: 15 },
-          { kg: 0, reps: 15 },
-          { kg: 0, reps: 15 },
+          { kg: 60, reps: 12 },
+          { kg: 66, reps: 10 },
+          { kg: 70, reps: 10 },
+        ],
+      },
+      {
+        name: "Abd. Supra na Polia (Crunch Corda)",
+        img: "img/abd-supra-polia.png",
+        sets: [
+          { kg: 25, reps: 12 },
+          { kg: 30, reps: 12 },
+          { kg: 35, reps: 10 },
         ],
       },
     ],
   },
   TREINO_B: {
     dayName: "Treino B",
-    region: "PULL (COSTAS, BÍCEPS E CORE)",
+    region: "PULL (COSTAS, POST. OMBRO, BÍCEPS E CORE)",
     cardio: { type: "Escada", time: 15, kcal: 130 },
     exercises: [
       {
@@ -72,6 +83,7 @@ const workoutData = {
         sets: [
           { kg: 45, reps: 10 },
           { kg: 50, reps: 8 },
+          { kg: 55, reps: 8 },
           { kg: 55, reps: 8 },
         ],
       },
@@ -94,35 +106,35 @@ const workoutData = {
         ],
       },
       {
-        name: "Bíceps Bayesian (Polia)",
-        img: "img/biceps-bayesian.png",
+        name: "Crucifixo Inverso",
+        img: "img/crucifixo-inverso.png",
         sets: [
-          { kg: 15, reps: 12 },
-          { kg: 15, reps: 10 },
-          { kg: 15, reps: 10 },
+          { kg: 10, reps: 15 },
+          { kg: 12, reps: 12 },
+          { kg: 12, reps: 12 },
         ],
       },
       {
-        name: "Rosca Concentrada",
-        img: "img/rosca-concentrada.png",
+        name: "Bíceps Bayesian (Polia)",
+        img: "img/biceps-bayesian.png",
         sets: [
-          { kg: 12, reps: 12 },
-          { kg: 14, reps: 10 },
-          { kg: 14, reps: 10 },
+          { kg: 15, reps: 10 },
+          { kg: 15, reps: 10 },
+          { kg: 15, reps: 8 },
         ],
       },
       {
         name: "Rosca Martelo",
         img: "img/rosca-martelo.png",
         sets: [
-          { kg: 14, reps: 10 },
+          { kg: 14, reps: 12 },
           { kg: 16, reps: 10 },
-          { kg: 16, reps: 8 },
+          { kg: 16, reps: 10 },
         ],
       },
       {
-        name: "Abd. Roda (Ab Wheel)",
-        img: "img/abd-roda.png",
+        name: "Elevação de Pernas Suspenso (Barra/Paralela)",
+        img: "img/elevacao-pernas-suspenso.png",
         sets: [
           { kg: 0, reps: 15 },
           { kg: 0, reps: 12 },
@@ -133,7 +145,7 @@ const workoutData = {
   },
   TREINO_C: {
     dayName: "Treino C",
-    region: "LEGS & OMBROS",
+    region: "LEGS COMPLETO (QUADRÍCEPS, POSTERIOR E PANT.)",
     cardio: { type: "Escada", time: 10, kcal: 85 },
     preStretch: [
       {
@@ -184,6 +196,17 @@ const workoutData = {
           { kg: 60, reps: 10 },
           { kg: 70, reps: 8 },
           { kg: 80, reps: 8 },
+          { kg: 80, reps: 8 },
+        ],
+      },
+      {
+        name: "Stiff",
+        img: "img/stiff.png",
+        hasPlates: true,
+        sets: [
+          { kg: 40, reps: 10 },
+          { kg: 50, reps: 8 },
+          { kg: 50, reps: 8 },
         ],
       },
       {
@@ -191,9 +214,9 @@ const workoutData = {
         img: "img/leg-press.png",
         hasPlates: true,
         sets: [
-          { kg: 120, reps: 10 },
+          { kg: 120, reps: 12 },
           { kg: 140, reps: 10 },
-          { kg: 160, reps: 8 },
+          { kg: 160, reps: 10 },
         ],
       },
       {
@@ -203,6 +226,15 @@ const workoutData = {
           { kg: 40, reps: 12 },
           { kg: 45, reps: 10 },
           { kg: 45, reps: 10 },
+        ],
+      },
+      {
+        name: "Cadeira Extensora",
+        img: "img/cadeira-extensora.png",
+        sets: [
+          { kg: 50, reps: 12 },
+          { kg: 55, reps: 12 },
+          { kg: 60, reps: 10 },
         ],
       },
       {
@@ -216,6 +248,13 @@ const workoutData = {
           { kg: 50, reps: 15 },
         ],
       },
+    ],
+  },
+  TREINO_D: {
+    dayName: "Treino D",
+    region: "UPPER HÍBRIDO (OMBROS, PEITO, COSTAS E BRAÇOS)",
+    cardio: { type: "Escada", time: 15, kcal: 130 },
+    exercises: [
       {
         name: "Desenvolvimento Halteres",
         img: "img/desenvolvimento-halteres.png",
@@ -223,24 +262,61 @@ const workoutData = {
           { kg: 18, reps: 10 },
           { kg: 20, reps: 8 },
           { kg: 20, reps: 8 },
+          { kg: 20, reps: 8 },
         ],
       },
       {
-        name: "Elevação Lateral Polia",
-        img: "img/elevacao-lateral-polia.png",
+        name: "Crossover Polia Alta",
+        img: "img/crossover-polia-alta.png",
+        sets: [
+          { kg: 20, reps: 12 },
+          { kg: 25, reps: 10 },
+          { kg: 25, reps: 10 },
+        ],
+      },
+      {
+        name: "Remada Unilateral / Serrote",
+        img: "img/remada-serrote.png",
+        sets: [
+          { kg: 22, reps: 10 },
+          { kg: 24, reps: 10 },
+          { kg: 26, reps: 8 },
+        ],
+      },
+      {
+        name: "Elevação Lateral Halteres",
+        img: "img/elevacao-lateral-halteres.png",
         sets: [
           { kg: 10, reps: 15 },
-          { kg: 10, reps: 12 },
-          { kg: 10, reps: 12 },
-          { kg: 10, reps: 12 },
+          { kg: 12, reps: 12 },
+          { kg: 12, reps: 12 },
+        ],
+      },
+      {
+        name: "Bi-set: Bíceps Bayesian + Tríceps V",
+        img: "img/biset-bracos.png",
+        note: "Execução: faça 10-12 reps de Bíceps Bayesian na polia baixa e, sem descanso, suba a polia/troque o pegador para fazer 10-12 reps de Tríceps Barra V. Descanse 75s apenas ao final dos dois.",
+        sets: [
+          { kg: 15, reps: 12 },
+          { kg: 15, reps: 10 },
+          { kg: 15, reps: 10 },
+        ],
+      },
+      {
+        name: "Abd. Remador / Bicicleta (Colchonete)",
+        img: "img/abd-remador.png",
+        sets: [
+          { kg: 0, reps: 20 },
+          { kg: 0, reps: 18 },
+          { kg: 0, reps: 15 },
         ],
       },
     ],
   },
-  TREINO_D: {
-    dayName: "Treino D",
-    region: "FULLBODY (FIM DE SEMANA)",
-    cardio: { type: "Escada", time: 20, kcal: 170 },
+  TREINO_E: {
+    dayName: "Treino E",
+    region: "FULLBODY METABÓLICO (FIM DE SEMANA)",
+    cardio: { type: "Esteira", time: 20, kcal: 170 },
     postStretch: [
       {
         title: "Abertura Lateral (Straddle Stretch)",
@@ -269,58 +345,69 @@ const workoutData = {
     ],
     exercises: [
       {
-        name: "Crossover Polia Alta",
-        img: "img/crossover-polia-alta.png",
-        sets: [
-          { kg: 20, reps: 12 },
-          { kg: 25, reps: 12 },
-          { kg: 25, reps: 10 },
-        ],
-      },
-      {
-        name: "Remada Unilateral / Serrote",
-        img: "img/remada-serrote.png",
-        sets: [
-          { kg: 22, reps: 10 },
-          { kg: 24, reps: 10 },
-          { kg: 26, reps: 10 },
-        ],
-      },
-      {
-        name: "Cadeira Extensora",
-        img: "img/cadeira-extensora.png",
+        name: "Agachamento Livre ou Leg Horizontal",
+        img: "img/agachamento-livre.png",
+        hasPlates: true,
         sets: [
           { kg: 50, reps: 12 },
-          { kg: 55, reps: 12 },
+          { kg: 60, reps: 10 },
           { kg: 60, reps: 10 },
         ],
       },
       {
-        name: "Stiff",
-        img: "img/stiff.png",
-        hasPlates: true,
+        name: "Supino Inclinado Máquina",
+        img: "img/supino-inclinado-maquina.png",
         sets: [
-          { kg: 40, reps: 10 },
+          { kg: 40, reps: 12 },
+          { kg: 45, reps: 10 },
+          { kg: 45, reps: 10 },
+        ],
+      },
+      {
+        name: "Puxada Alta Pegada Supinada",
+        img: "img/puxada-supinada.png",
+        sets: [
+          { kg: 45, reps: 12 },
           { kg: 50, reps: 10 },
           { kg: 50, reps: 10 },
         ],
       },
       {
-        name: "Crucifixo Inverso",
-        img: "img/crucifixo-inverso.png",
+        name: "Cadeira Flexora",
+        img: "img/cadeira-flexora.png",
+        sets: [
+          { kg: 40, reps: 12 },
+          { kg: 45, reps: 12 },
+          { kg: 45, reps: 12 },
+        ],
+      },
+      {
+        name: "Bi-set: Elevação Lateral + Crucifixo Inverso",
+        img: "img/biset-ombros.png",
+        note: "Execução: faça 12-15 reps de Elevação Lateral na polia/halteres e, sem descanso, faça 12-15 reps de Crucifixo Inverso. Descanse 60s após o par.",
         sets: [
           { kg: 10, reps: 15 },
-          { kg: 12, reps: 12 },
-          { kg: 12, reps: 12 },
+          { kg: 10, reps: 12 },
+          { kg: 10, reps: 12 },
         ],
       },
       {
-        name: "Bi-set: Bíceps Bayesian + Tríceps V",
-        img: "img/biset-bracos.png",
-        note: "Execução: faça 12 reps de Bíceps Bayesian na polia baixa e, sem descanso, suba a polia/troque o pegador para fazer 12 reps de Tríceps Barra V. Descanse 60-90s apenas ao final dos dois.",
+        name: "Bi-set: Rosca Direta Polia + Tríceps Corda",
+        img: "img/biset-polia-bracos.png",
+        note: "Execução: faça 12 reps de Rosca Direta na polia baixa e, sem descanso, passe o cabo para cima e faça 12-15 reps de Tríceps Corda. Descanse 60s após o par.",
         sets: [
-          { kg: 15, reps: 12 },
-          { kg: 15, reps: 12 },
+          { kg: 20, reps: 12 },
+          { kg: 25, reps: 12 },
+          { kg: 25, reps: 12 },
+        ],
+      },
+      {
+        name: "Panturrilha Sentado",
+        img: "img/panturrilha-sentado.png",
+        sets: [
+          { kg: 35, reps: 15 },
+          { kg: 40, reps: 15 },
+          { kg: 40, reps: 15 },
         ],
       },
       {
@@ -1245,20 +1332,59 @@ function initApp() {
     mcDateInput.value = getTodayISO();
   }
 
-  Object.keys(workoutData).forEach((k) => {
+  Object.keys(workoutData).forEach((k, idx) => {
     const d = workoutData[k];
     const hasStretch = d.preStretch || d.postStretch;
+    const letter = k.replace("TREINO_", "");
+    const sysCode = `SYS // 0${idx + 1}`;
+
+    // Calcular quantas séries já estão marcadas neste treino para iluminar os segmentos HUD
+    let totalSets = 0;
+    let doneSets = 0;
+    d.exercises.forEach((ex, i) => {
+      const setsArr = getExerciseSetsList(k, i);
+      setsArr.forEach((s, j) => {
+        totalSets++;
+        const saved = JSON.parse(localStorage.getItem(`g_${k}_e${i}_s${j}`));
+        if (saved && saved.checked) doneSets++;
+      });
+    });
+    const ratio = totalSets > 0 ? doneSets / totalSets : 0;
+    const activeSegs = doneSets > 0 ? Math.max(1, Math.round(ratio * 5)) : 2;
+
+    let segsHtml = "";
+    for (let s = 1; s <= 5; s++) {
+      const isLit = doneSets > 0 ? s <= activeSegs : s <= 2;
+      const isFull = doneSets === totalSets && totalSets > 0;
+      segsHtml += `<span class="cyber-hud-seg ${isLit ? "lit" : ""} ${isFull ? "complete" : ""}"></span>`;
+    }
+
     list.innerHTML += `
-      <div class="menu-item" onclick="openDay('${k}')">
+      <div class="menu-item cyber-tech-card" data-letter="${letter}" onclick="openDay('${k}')">
+          <div class="cyber-card-grid-bg"></div>
+          <div class="cyber-card-glow"></div>
+          <div class="cyber-card-corners"></div>
+          <div class="cyber-card-watermark" aria-hidden="true">${letter}</div>
           <div class="menu-info">
+              <div class="cyber-sys-row">
+                  <span class="cyber-sys-dot"></span>
+                  <span class="cyber-sys-code">${sysCode} • PROTOCOLO ${letter}</span>
+              </div>
               <span class="menu-day-name">${d.dayName}</span>
               <div class="menu-tags">
                   <span class="menu-region-badge">${d.region}</span>
                   <span class="menu-ex-count">${d.exercises.length} EXERCÍCIOS</span>
-                  ${hasStretch ? '<span class="menu-stretch-badge">+ ELASTICIDADE CHUTES</span>' : ""}
+                  ${hasStretch ? '<span class="menu-stretch-badge">+ ELASTICIDADE</span>' : ""}
+              </div>
+              <div class="cyber-hud-meter">
+                  <div class="cyber-hud-segs">${segsHtml}</div>
+                  <span class="cyber-hud-status">${doneSets > 0 ? `${doneSets}/${totalSets} SÉRIES` : "READY"}</span>
               </div>
           </div>
-          <div class="menu-action">❯</div>
+          <div class="menu-action cyber-orbital-btn">
+              <span class="orbital-ring"></span>
+              <span class="orbital-arrow">❯</span>
+          </div>
       </div>`;
   });
 
@@ -1567,6 +1693,7 @@ function goHome() {
       .querySelectorAll(".nav-tab")
       .forEach((t) => t.classList.remove("active"));
     document.getElementById("tabTreinos").classList.add("active");
+    initApp();
     setTimeout(
       () => document.getElementById("homeScreen").classList.add("active"),
       10,
@@ -2131,7 +2258,7 @@ function saveWorkoutHistory(photoData = null) {
     const cTime = document.getElementById("c_t")
       ? document.getElementById("c_t").value
       : d.cardio.time;
-    const letterMatch = d.dayName.match(/Treino\s+([A-D])/i);
+    const letterMatch = d.dayName.match(/Treino\s+([A-E])/i);
     const badgeLetter = letterMatch ? letterMatch[1].toUpperCase() : "✓";
 
     const checkinHistory = getCheckinHistory();
@@ -2477,7 +2604,6 @@ function collectLocalAppData() {
     }
   }
 
-  // Proteção contra limite rígido de 1 MB do Firestore por documento
   let serialized = JSON.stringify(payload);
   if (serialized.length > 850000 && payload.g_checkin_history) {
     try {
