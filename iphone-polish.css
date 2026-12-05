@@ -780,3 +780,56 @@ textarea {
     0 6px 16px rgba(0, 0, 0, 0.65),
     0 0 24px rgba(0, 229, 255, 0.3) !important;
 }
+
+
+/* =========================================================
+   OVERLAY CENTRALIZADO EM COREANO (태권도) + TAEKWONDO NO BANNER TKD
+   ========================================================= */
+.tkd-banner-arena::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: radial-gradient(
+    ellipse 46% 85% at 50% 48%,
+    rgba(6, 13, 24, 0.94) 0%,
+    rgba(6, 13, 24, 0.78) 58%,
+    transparent 100%
+  ) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+.tkd-banner-center-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 6px 26% !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  gap: 3px !important;
+}
+
+.tkd-kr-title {
+  font-size: clamp(24px, 6.8vw, 34px) !important;
+  font-weight: 900 !important;
+  letter-spacing: 5px !important;
+  line-height: 1.1 !important;
+  background: linear-gradient(180deg, #ffffff 15%, #7df9ff 65%, #00c8ff 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.65)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.95)) !important;
+}
+
+.tkd-en-sub {
+  margin-top: 2px !important;
+  font-size: clamp(9px, 2.4vw, 11px) !important;
+  font-weight: 800 !important;
+  letter-spacing: 3.8px !important;
+  color: rgba(215, 244, 255, 0.9) !important;
+  text-transform: uppercase !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95) !important;
+}
