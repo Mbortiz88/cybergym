@@ -833,3 +833,70 @@ textarea {
   text-transform: uppercase !important;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95) !important;
 }
+
+
+/* =========================================================
+   CORREÇÃO DE ENQUADRAMENTO DO CALENDÁRIO & TEMPORADAS (v4.6.5)
+   ========================================================= */
+.cal-card-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+.cal-card-header .dash-section-title {
+  font-size: 16px !important;
+  white-space: nowrap !important;
+}
+
+.cal-weekdays-row,
+.cal-days-grid {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.cal-weekdays-row span {
+  text-align: center !important;
+  font-size: 9.5px !important;
+  overflow: hidden !important;
+}
+
+.cal-day-cell {
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 4px 2px !important;
+  overflow: hidden !important;
+}
+
+.cal-day-cell .cal-day-badge {
+  max-width: 94% !important;
+  font-size: 7.5px !important;
+  padding: 1px 3px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.season-archive-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+.season-archive-row > div:first-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.season-total-val {
+  flex: 0 0 auto !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
