@@ -900,3 +900,1022 @@ textarea {
   text-align: right !important;
   white-space: nowrap !important;
 }
+
+
+/* =========================================================
+   PAINEL TÁTICO CYBERHUD NA ABA TKD (v4.7.0)
+   ========================================================= */
+#tkdScreen {
+  --tkd-belt-rgb: 0, 229, 255;
+}
+
+/* Card de Graduação & Faixas com energia dinâmica da faixa atual */
+#tkdScreen .tkd-belt-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  background:
+    radial-gradient(ellipse 75% 80% at 15% 15%, rgba(var(--tkd-belt-rgb), 0.16) 0%, transparent 65%),
+    linear-gradient(145deg, #0b1524 0%, #050b14 55%, #091322 100%) !important;
+  border: 1px solid rgba(var(--tkd-belt-rgb), 0.48) !important;
+  border-left: 4px solid rgb(var(--tkd-belt-rgb)) !important;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.6),
+    0 0 22px rgba(var(--tkd-belt-rgb), 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+#tkdScreen .tkd-belt-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+#tkdScreen .tkd-belt-card > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Caixas de Faixa Atual / Próximo Nível */
+#tkdScreen .tkd-belt-box {
+  background: rgba(6, 13, 24, 0.86) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+#tkdScreen .tkd-belt-box.current {
+  border: 1px solid rgba(var(--tkd-belt-rgb), 0.55) !important;
+  box-shadow: inset 0 0 16px rgba(var(--tkd-belt-rgb), 0.12) !important;
+}
+
+#tkdScreen .tkd-belt-visual {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 6px !important;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Textura sutil de trama/costura no visual da faixa */
+#tkdScreen .tkd-belt-visual::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 2px,
+    transparent 2px,
+    transparent 5px
+  ) !important;
+  pointer-events: none !important;
+}
+
+/* Barra de Prontidão Técnica Segmentada */
+#tkdScreen .tkd-exam-progress-wrap {
+  background: rgba(4, 10, 19, 0.78) !important;
+  border: 1px solid rgba(0, 229, 255, 0.16) !important;
+  border-radius: 10px !important;
+  padding: 9px 10px !important;
+}
+
+#tkdScreen .tkd-exam-progress-top strong {
+  font-family: "Teko", sans-serif !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+  color: rgb(var(--tkd-belt-rgb)) !important;
+  text-shadow: 0 0 10px rgba(var(--tkd-belt-rgb), 0.55) !important;
+}
+
+#tkdScreen .tkd-hidden-track {
+  display: none !important;
+}
+
+.tkd-hud-segments {
+  display: grid !important;
+  grid-template-columns: repeat(10, 1fr) !important;
+  gap: 4px !important;
+  margin-top: 6px !important;
+}
+
+.tkd-hud-segments span {
+  height: 7px !important;
+  border-radius: 2px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.25s ease !important;
+}
+
+.tkd-hud-segments span.active {
+  background: rgb(var(--tkd-belt-rgb)) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 0 8px rgba(var(--tkd-belt-rgb), 0.75) !important;
+}
+
+.tkd-hud-segments span.complete {
+  background: #00ff9d !important;
+  border-color: #b8ffe3 !important;
+  box-shadow: 0 0 10px rgba(0, 255, 157, 0.85) !important;
+}
+
+/* Controles de faixa alinhados com cantoneira tática */
+#tkdScreen .tkd-belt-controls {
+  display: grid !important;
+  grid-template-columns: 1.25fr 1fr !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+
+#tkdScreen .tkd-belt-controls .tkd-select,
+#tkdScreen .tkd-belt-controls button {
+  min-height: 44px !important;
+  border-radius: 11px !important;
+  margin: 0 !important;
+}
+
+@keyframes tkdReadyGlow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(0, 255, 157, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(0, 255, 157, 0.9);
+  }
+}
+
+#tkdScreen .tkd-belt-controls button.tkd-ready-pulse {
+  animation: tkdReadyGlow 1.8s infinite ease-in-out !important;
+  border: 1px solid #8cffd2 !important;
+}
+
+/* 3 Cards de Estatísticas TKD com código de telemetria e marca d'água Hangul */
+#tkdScreen .tkd-cyber-stats .tkd-hud-stat {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(160deg, #0b1626 0%, #060c16 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.24) !important;
+  border-top: 2px solid rgba(0, 229, 255, 0.65) !important;
+  border-radius: 13px !important;
+  padding: 10px 8px !important;
+}
+
+#tkdScreen .tkd-hud-stat::after {
+  content: attr(data-kr) !important;
+  position: absolute !important;
+  right: 4px !important;
+  bottom: -4px !important;
+  font-size: 26px !important;
+  font-weight: 900 !important;
+  color: rgba(0, 229, 255, 0.065) !important;
+  pointer-events: none !important;
+}
+
+.tkd-stat-code {
+  display: block !important;
+  font-size: 7.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.3px !important;
+  color: rgba(125, 249, 255, 0.68) !important;
+  margin-bottom: 2px !important;
+}
+
+/* Cards de Registro no Tatame, Mapa de Graduações e Currículo Técnico */
+#tkdScreen .dash-section-card:not(.tkd-belt-card) {
+  background: linear-gradient(155deg, #0a1322 0%, #060b14 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Itens do Checklist Técnico & Poomsae em estilo Módulos de Combate */
+#tkdScreen .tkd-checklist > div,
+#tkdScreen .tkd-tech-item {
+  background: rgba(8, 17, 30, 0.88) !important;
+  border: 1px solid rgba(0, 229, 255, 0.2) !important;
+  border-left: 3px solid rgba(0, 229, 255, 0.55) !important;
+  border-radius: 11px !important;
+  transition: all 0.2s ease !important;
+}
+
+#tkdScreen .tkd-checklist > div.done,
+#tkdScreen .tkd-checklist > div.completed,
+#tkdScreen .tkd-tech-item.done,
+#tkdScreen .tkd-tech-item.completed {
+  background: linear-gradient(90deg, rgba(0, 255, 157, 0.12) 0%, rgba(8, 17, 30, 0.92) 100%) !important;
+  border-color: rgba(0, 255, 157, 0.42) !important;
+  border-left-color: #00ff9d !important;
+}
+
+
+/* =========================================================
+   REFINAMENTO TÁTICO TKD v4.7.1 (CONECTOR, CHIPS E TAGS)
+   ========================================================= */
+@keyframes tkdEnergyPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+#tkdScreen .tkd-connected-showcase {
+  display: grid !important;
+  grid-template-columns: 1fr 34px 1fr !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+}
+
+.tkd-energy-connector {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+
+.tkd-energy-line {
+  width: 2px !important;
+  flex: 1 !important;
+  max-height: 24px !important;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(var(--tkd-belt-rgb), 0.75),
+    transparent
+  ) !important;
+}
+
+.tkd-energy-node {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  background: rgba(6, 15, 28, 0.95) !important;
+  border: 1px solid rgba(var(--tkd-belt-rgb), 0.65) !important;
+  box-shadow: 0 0 12px rgba(var(--tkd-belt-rgb), 0.45) !important;
+  animation: tkdEnergyPulse 2.4s infinite ease-in-out !important;
+}
+
+/* Seletor tático escuro + Botão Avançar Faixa com cantoneiras */
+#tkdScreen .tkd-belt-controls .tkd-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-color: #060e1a !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300e5ff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  padding-right: 32px !important;
+  border: 1px solid rgba(0, 229, 255, 0.34) !important;
+  color: #eaf6ff !important;
+  font-weight: 700 !important;
+}
+
+#tkdScreen .tkd-belt-controls button {
+  background: linear-gradient(135deg, #007cf0 0%, #00dfd8 100%) !important;
+  color: #03101c !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  border: 1px solid rgba(180, 252, 255, 0.6) !important;
+  box-shadow: 0 4px 16px rgba(0, 223, 216, 0.28) !important;
+}
+
+/* Chips rápidos de foco de aula no Tatame */
+.tkd-focus-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-bottom: 10px !important;
+}
+
+.tkd-focus-chip {
+  background: rgba(8, 19, 34, 0.9) !important;
+  border: 1px solid rgba(0, 229, 255, 0.26) !important;
+  color: #bfefff !important;
+  border-radius: 999px !important;
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.tkd-focus-chip.active,
+.tkd-focus-chip:active {
+  background: rgba(0, 229, 255, 0.18) !important;
+  border-color: #00e5ff !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.35) !important;
+}
+
+/* Bandeira da Coreia do Sul no cabeçalho de Graduação */
+.tkd-title-with-flag {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.kr-flag-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2px !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(0, 229, 255, 0.42) !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.25) !important;
+  flex-shrink: 0 !important;
+}
+
+.kr-flag-badge svg {
+  display: block !important;
+  border-radius: 2px !important;
+}
+
+/* =========================================================
+   CONTAGEM EM COREANO (1 A 10) — PAINEL INTERATIVO
+   ========================================================= */
+.tkd-count-seq-btn {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 124, 240, 0.25)) !important;
+  border: 1px solid rgba(0, 229, 255, 0.55) !important;
+  color: #7df9ff !important;
+  border-radius: 999px !important;
+  padding: 5px 11px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.8px !important;
+  cursor: pointer !important;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.2) !important;
+}
+
+.tkd-kr-numbers-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+
+.tkd-kr-num-btn {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 4px 7px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(160deg, #0b1728 0%, #060d18 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  cursor: pointer !important;
+  transition: all 0.18s ease !important;
+  min-width: 0 !important;
+}
+
+.tkd-kr-num-btn .kr-n-digit {
+  font-size: 8px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.8px !important;
+  color: rgba(125, 249, 255, 0.65) !important;
+  margin-bottom: 1px !important;
+}
+
+.tkd-kr-num-btn .kr-n-hangul {
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  line-height: 1.15 !important;
+}
+
+.tkd-kr-num-btn .kr-n-roman {
+  font-size: 8.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  color: #7df9ff !important;
+  margin-top: 2px !important;
+}
+
+.tkd-kr-num-btn:active,
+.tkd-kr-num-btn.speaking {
+  background: linear-gradient(160deg, rgba(0, 229, 255, 0.26) 0%, rgba(0, 124, 240, 0.28) 100%) !important;
+  border-color: #00e5ff !important;
+  transform: translateY(-1px) scale(1.03) !important;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.5) !important;
+}
+
+.tkd-kr-callout {
+  margin-top: 9px !important;
+  padding: 7px 10px !important;
+  border-radius: 9px !important;
+  background: rgba(4, 10, 19, 0.82) !important;
+  border: 1px solid rgba(0, 229, 255, 0.16) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.tkd-kr-callout .callout-tag {
+  font-size: 8.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  color: #ff4d6d !important;
+}
+
+.tkd-kr-callout strong {
+  font-size: 11px !important;
+  color: #e4f5ff !important;
+  letter-spacing: 0.4px !important;
+}
+
+/* =========================================================
+   ARSENAL TÉCNICO & POOMSAE — MÓDULOS DE COMBATE
+   ========================================================= */
+#tkdScreen .tkd-combat-modules {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+#tkdScreen .tkd-combat-modules > div {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  background:
+    radial-gradient(ellipse 80% 90% at 100% 0%, rgba(0, 229, 255, 0.08) 0%, transparent 65%),
+    linear-gradient(155deg, #0b1627 0%, #060c16 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.24) !important;
+  border-left: 3.5px solid #00e5ff !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42) !important;
+  transition: all 0.22s ease !important;
+}
+
+#tkdScreen .tkd-combat-modules > div.done,
+#tkdScreen .tkd-combat-modules > div.completed,
+#tkdScreen .tkd-combat-modules > div.tkd-mod-done {
+  background:
+    radial-gradient(ellipse 80% 90% at 100% 0%, rgba(0, 255, 157, 0.14) 0%, transparent 65%),
+    linear-gradient(155deg, #091d1b 0%, #060e14 100%) !important;
+  border-color: rgba(0, 255, 157, 0.45) !important;
+  border-left-color: #00ff9d !important;
+}
+
+.tkd-module-meta-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  padding-bottom: 4px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.tkd-mod-index {
+  font-size: 8.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px !important;
+  color: rgba(125, 249, 255, 0.72) !important;
+}
+
+.tkd-item-cat-pill {
+  position: static !important;
+  transform: none !important;
+  font-size: 8px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.8px !important;
+  padding: 2px 7px !important;
+  border-radius: 5px !important;
+  text-transform: uppercase !important;
+  pointer-events: none !important;
+}
+
+.tkd-tag-kick {
+  background: rgba(0, 229, 255, 0.14) !important;
+  color: #7df9ff !important;
+  border: 1px solid rgba(0, 229, 255, 0.35) !important;
+}
+
+.tkd-tag-poomsae {
+  background: rgba(255, 196, 0, 0.14) !important;
+  color: #ffd866 !important;
+  border: 1px solid rgba(255, 196, 0, 0.35) !important;
+}
+
+.tkd-tag-base,
+.tkd-tag-tech {
+  background: rgba(168, 184, 204, 0.14) !important;
+  color: #cdd9e8 !important;
+  border: 1px solid rgba(168, 184, 204, 0.3) !important;
+}
+
+
+/* =========================================================
+   BANDEIRA COREANA (태극기) APRIMORADA & DOJANG ORIENTAL (v4.9.0)
+   ========================================================= */
+.kr-flag-badge {
+  padding: 2px !important;
+  border-radius: 6px !important;
+  background: linear-gradient(135deg, rgba(205, 46, 58, 0.45), rgba(0, 71, 160, 0.45)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.6),
+    0 0 12px rgba(205, 46, 58, 0.25),
+    0 0 12px rgba(0, 71, 160, 0.25) !important;
+}
+
+.tkd-flag-title-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  line-height: 1.05 !important;
+}
+
+.tkd-flag-sub {
+  font-size: 8.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px !important;
+  color: #7df9ff !important;
+  margin-bottom: 1px !important;
+}
+
+/* Card Currículo Técnico & Poomsae com identidade Oriental + Arte Marcial */
+#tkdScreen .tkd-oriental-dojang-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  background:
+    radial-gradient(ellipse 85% 60% at 95% 5%, rgba(205, 46, 58, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 5% 95%, rgba(0, 71, 160, 0.18) 0%, transparent 60%),
+    linear-gradient(160deg, #0c1424 0%, #060a12 55%, #0a101d 100%) !important;
+  border: 1px solid rgba(255, 214, 102, 0.28) !important;
+  border-top: 2px solid rgba(205, 46, 58, 0.75) !important;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 214, 102, 0.15) !important;
+}
+
+/* Padrão geométrico oriental sutil (Kumiko / Dancheong lattice) no fundo */
+#tkdScreen .tkd-oriental-dojang-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(255, 214, 102, 0.045) 1.5px, transparent 1.5px),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.018) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.018) 25%, transparent 25%) !important;
+  background-size: 24px 24px !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+#tkdScreen .tkd-oriental-dojang-card > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.tkd-dojang-watermark {
+  position: absolute !important;
+  right: 10px !important;
+  bottom: 42px !important;
+  font-size: 68px !important;
+  font-weight: 900 !important;
+  letter-spacing: 4px !important;
+  color: rgba(255, 214, 102, 0.038) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  z-index: 0 !important;
+}
+
+.tkd-dojang-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+.tkd-dojang-title-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+
+.tkd-dojang-kicker {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  color: #ffd866 !important;
+}
+
+.tkd-kicker-kr {
+  color: #ff6b81 !important;
+  font-weight: 900 !important;
+}
+
+.tkd-dojang-main-title {
+  font-family: "Teko", sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  line-height: 1.05 !important;
+  color: #ffffff !important;
+  text-transform: uppercase !important;
+}
+
+.tkd-dojang-right-badges {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Carimbo Oriental Vermelho (Hanko / Dojang Injang) */
+.tkd-hanko-seal {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 6px !important;
+  border: 1.5px solid #ff4d6d !important;
+  background: rgba(205, 46, 58, 0.16) !important;
+  box-shadow:
+    0 0 10px rgba(205, 46, 58, 0.32),
+    inset 0 0 6px rgba(205, 46, 58, 0.25) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 8.5px !important;
+  font-weight: 900 !important;
+  line-height: 1.05 !important;
+  color: #ff758f !important;
+  transform: rotate(-3deg) !important;
+}
+
+/* Barra de Domínio Técnico da Graduação */
+.tkd-dojang-mastery-bar {
+  background: rgba(4, 9, 18, 0.82) !important;
+  border: 1px solid rgba(255, 214, 102, 0.2) !important;
+  border-radius: 10px !important;
+  padding: 8px 10px !important;
+  margin-bottom: 11px !important;
+}
+
+.tkd-mastery-info {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.8px !important;
+  color: rgba(230, 240, 255, 0.8) !important;
+  margin-bottom: 5px !important;
+}
+
+.tkd-mastery-info strong {
+  color: #ffd866 !important;
+  font-size: 10px !important;
+}
+
+.tkd-mastery-track {
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  overflow: hidden !important;
+}
+
+.tkd-mastery-fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #cd2e3a 0%, #ffd866 55%, #00ff9d 100%) !important;
+  box-shadow: 0 0 10px rgba(255, 214, 102, 0.55) !important;
+  transition: width 0.35s ease !important;
+}
+
+/* Módulos de Combate com estética Oriental */
+#tkdScreen .tkd-combat-modules > div {
+  background:
+    linear-gradient(90deg, rgba(205, 46, 58, 0.1) 0%, rgba(10, 19, 34, 0.94) 38%, rgba(6, 12, 22, 0.96) 100%) !important;
+  border: 1px solid rgba(255, 214, 102, 0.18) !important;
+  border-left: 3.5px solid #cd2e3a !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+}
+
+#tkdScreen .tkd-combat-modules > div.done,
+#tkdScreen .tkd-combat-modules > div.completed,
+#tkdScreen .tkd-combat-modules > div.tkd-mod-done {
+  background:
+    linear-gradient(90deg, rgba(0, 255, 157, 0.14) 0%, rgba(9, 25, 26, 0.94) 45%, rgba(6, 13, 20, 0.96) 100%) !important;
+  border-color: rgba(0, 255, 157, 0.42) !important;
+  border-left-color: #00ff9d !important;
+}
+
+.tkd-mod-left-meta {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+.tkd-mod-left-meta .tkd-mod-index {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 18px !important;
+  border-radius: 4px !important;
+  background: rgba(205, 46, 58, 0.22) !important;
+  border: 1px solid rgba(255, 107, 129, 0.4) !important;
+  color: #ff8fa3 !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0 !important;
+}
+
+.tkd-mod-done .tkd-mod-left-meta .tkd-mod-index {
+  background: rgba(0, 255, 157, 0.18) !important;
+  border-color: rgba(0, 255, 157, 0.45) !important;
+  color: #00ff9d !important;
+}
+
+.tkd-mod-kr-term {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: #ffd866 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.tkd-mod-kr-term small {
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.7px !important;
+  color: rgba(210, 228, 248, 0.72) !important;
+}
+
+.tkd-mod-right-meta {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  flex-shrink: 0 !important;
+}
+
+.tkd-mod-status-pill {
+  font-size: 7.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  padding: 2px 6px !important;
+  border-radius: 5px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(210, 225, 240, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.tkd-mod-done .tkd-mod-status-pill {
+  background: rgba(0, 255, 157, 0.16) !important;
+  color: #00ff9d !important;
+  border-color: rgba(0, 255, 157, 0.45) !important;
+}
+
+.tkd-dojang-add-btn {
+  background: linear-gradient(135deg, #cd2e3a 0%, #9b1c26 100%) !important;
+  border: 1px solid rgba(255, 214, 102, 0.45) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+
+/* =========================================================
+   V5.0.0 — ISOLAMENTO TOTAL DE TEMA MARCIAL NA ABA TKD
+   Paleta Oficial Taegeuk + Dojang (Vermelho, Azul Royal e Dourado)
+   ========================================================= */
+body.tkd-theme-active {
+  background-color: #070913 !important;
+}
+
+/* Barra de navegação inferior ganha identidade marcial dourada/vermelha apenas na aba TKD */
+body.tkd-theme-active .bottom-nav,
+body.tkd-theme-active nav {
+  border-top: 1px solid rgba(255, 216, 102, 0.28) !important;
+  background: rgba(8, 10, 20, 0.94) !important;
+}
+
+body.tkd-theme-active .nav-item.active,
+body.tkd-theme-active .bottom-nav button.active {
+  color: #ffd866 !important;
+  text-shadow: 0 0 12px rgba(255, 216, 102, 0.65) !important;
+}
+
+body.tkd-theme-active .nav-item.active svg,
+body.tkd-theme-active .bottom-nav button.active svg {
+  stroke: #ffd866 !important;
+  filter: drop-shadow(0 0 8px rgba(205, 46, 58, 0.8)) !important;
+}
+
+/* Todos os cards da aba TKD isolados com cores de arte marcial coreana */
+#tkdScreen .dash-section-card:not(.tkd-belt-card) {
+  background:
+    radial-gradient(ellipse 90% 55% at 100% 0%, rgba(205, 46, 58, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 55% at 0% 100%, rgba(0, 71, 160, 0.16) 0%, transparent 60%),
+    linear-gradient(160deg, #0d1222 0%, #070a14 100%) !important;
+  border: 1px solid rgba(255, 216, 102, 0.22) !important;
+  border-top: 2px solid rgba(205, 46, 58, 0.65) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55) !important;
+}
+
+#tkdScreen .dash-section-title {
+  color: #fff5d6 !important;
+}
+
+#tkdScreen .cdd-badge.active-checkin {
+  background: linear-gradient(135deg, rgba(205, 46, 58, 0.28), rgba(0, 71, 160, 0.32)) !important;
+  border: 1px solid rgba(255, 216, 102, 0.5) !important;
+  color: #ffd866 !important;
+  box-shadow: 0 0 10px rgba(205, 46, 58, 0.25) !important;
+}
+
+/* 3 Cards de Estatísticas (LOG, TOTAL, SKILL) com paleta Taegeuk/Dourado */
+#tkdScreen .tkd-cyber-stats .tkd-hud-stat {
+  background:
+    linear-gradient(165deg, rgba(205, 46, 58, 0.14) 0%, rgba(10, 14, 28, 0.96) 45%, rgba(0, 71, 160, 0.16) 100%) !important;
+  border: 1px solid rgba(255, 216, 102, 0.24) !important;
+  border-top: 2px solid #ffd866 !important;
+}
+
+#tkdScreen .tkd-hud-stat::after {
+  color: rgba(255, 216, 102, 0.085) !important;
+}
+
+#tkdScreen .tkd-stat-code {
+  color: #ff758f !important;
+}
+
+#tkdScreen .tkd-cyber-stats .dash-stat-value {
+  color: #ffd866 !important;
+  text-shadow: 0 0 12px rgba(255, 216, 102, 0.35) !important;
+}
+
+/* Botões e Chips na aba TKD com paleta marcial Vermelho + Dourado + Azul Royal */
+#tkdScreen .tkd-belt-controls button,
+#tkdScreen .tkd-checkin-row > button.btn-backup.export {
+  background: linear-gradient(135deg, #cd2e3a 0%, #9e1b26 55%, #0047a0 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 216, 102, 0.58) !important;
+  box-shadow:
+    0 6px 18px rgba(205, 46, 58, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+
+#tkdScreen .tkd-belt-controls .tkd-select,
+#tkdScreen .tkd-text-input {
+  background-color: #080c18 !important;
+  border: 1px solid rgba(255, 216, 102, 0.28) !important;
+  color: #fff8e6 !important;
+}
+
+#tkdScreen .tkd-focus-chip {
+  background: rgba(14, 19, 36, 0.92) !important;
+  border: 1px solid rgba(255, 216, 102, 0.26) !important;
+  color: #ffe9a8 !important;
+}
+
+#tkdScreen .tkd-focus-chip.active,
+#tkdScreen .tkd-focus-chip:active {
+  background: linear-gradient(135deg, rgba(205, 46, 58, 0.32), rgba(0, 71, 160, 0.35)) !important;
+  border-color: #ffd866 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(255, 216, 102, 0.35) !important;
+}
+
+#tkdScreen .photo-attach-btn {
+  background: rgba(0, 71, 160, 0.2) !important;
+  border: 1px dashed rgba(255, 216, 102, 0.45) !important;
+  color: #ffe9a8 !important;
+}
+
+/* Contagem em Coreano 1-10 com paleta Taegeuk & Dourado */
+#tkdScreen .tkd-count-seq-btn {
+  background: linear-gradient(135deg, rgba(205, 46, 58, 0.32), rgba(0, 71, 160, 0.36)) !important;
+  border: 1px solid rgba(255, 216, 102, 0.6) !important;
+  color: #ffd866 !important;
+  box-shadow: 0 0 12px rgba(205, 46, 58, 0.25) !important;
+}
+
+#tkdScreen .tkd-kr-num-btn {
+  background: linear-gradient(160deg, #101629 0%, #070a14 100%) !important;
+  border: 1px solid rgba(255, 216, 102, 0.22) !important;
+}
+
+#tkdScreen .tkd-kr-num-btn .kr-n-digit {
+  color: #ff758f !important;
+}
+
+#tkdScreen .tkd-kr-num-btn .kr-n-roman {
+  color: #ffd866 !important;
+}
+
+#tkdScreen .tkd-kr-num-btn:active,
+#tkdScreen .tkd-kr-num-btn.speaking {
+  background: linear-gradient(135deg, rgba(205, 46, 58, 0.42), rgba(0, 71, 160, 0.45)) !important;
+  border-color: #ffd866 !important;
+  box-shadow: 0 0 16px rgba(255, 216, 102, 0.5) !important;
+}
+
+/* =========================================================
+   CORREÇÃO DE ENQUADRAMENTO & VISUAL PREMIUM:
+   CURRÍCULO TÉCNICO & POOMSAE (SEM ESPAÇO VAZIO NO TOPO)
+   ========================================================= */
+#tkdScreen .tkd-oriental-dojang-card {
+  padding: 14px 13px !important;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(205, 46, 58, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 8% 92%, rgba(0, 71, 160, 0.24) 0%, transparent 48%),
+    linear-gradient(165deg, #0f1426 0%, #070a14 60%, #0c1120 100%) !important;
+  border: 1px solid rgba(255, 216, 102, 0.34) !important;
+  border-top: 3px solid #cd2e3a !important;
+  border-bottom: 2px solid #0047a0 !important;
+}
+
+#tkdScreen .tkd-oriental-dojang-card::after {
+  content: "태권도" !important;
+  position: absolute !important;
+  right: 12px !important;
+  bottom: 54px !important;
+  font-size: 56px !important;
+  font-weight: 900 !important;
+  letter-spacing: 3px !important;
+  color: rgba(255, 216, 102, 0.045) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+#tkdScreen .tkd-dojang-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-top: 0 !important;
+  margin-bottom: 10px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid rgba(255, 216, 102, 0.16) !important;
+}
+
+#tkdScreen .tkd-dojang-main-title {
+  font-size: 20px !important;
+  color: #fff8e6 !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Módulos de Combate com enquadramento compacto, checkbox alinhado e cores marciais */
+#tkdScreen .tkd-combat-modules > div {
+  background:
+    linear-gradient(90deg, rgba(205, 46, 58, 0.14) 0%, rgba(13, 18, 34, 0.96) 42%, rgba(0, 71, 160, 0.12) 100%) !important;
+  border: 1px solid rgba(255, 216, 102, 0.22) !important;
+  border-left: 4px solid #cd2e3a !important;
+  border-radius: 11px !important;
+  padding: 9px 11px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+}
+
+#tkdScreen .tkd-combat-modules > div.done,
+#tkdScreen .tkd-combat-modules > div.completed,
+#tkdScreen .tkd-combat-modules > div.tkd-mod-done {
+  background:
+    linear-gradient(90deg, rgba(255, 216, 102, 0.16) 0%, rgba(12, 24, 28, 0.96) 48%, rgba(0, 200, 120, 0.12) 100%) !important;
+  border-color: rgba(255, 216, 102, 0.52) !important;
+  border-left-color: #ffd866 !important;
+}
+
+#tkdScreen .tkd-combat-modules label,
+#tkdScreen .tkd-combat-modules .tkd-tech-text,
+#tkdScreen .tkd-combat-modules span:not(.tkd-mod-index):not(.tkd-mod-kr-term):not(.tkd-item-cat-pill):not(.tkd-mod-status-pill) {
+  color: #f4f7ff !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+
+#tkdScreen .tkd-mod-done .tkd-mod-status-pill {
+  background: rgba(255, 216, 102, 0.2) !important;
+  color: #ffd866 !important;
+  border-color: rgba(255, 216, 102, 0.55) !important;
+}
