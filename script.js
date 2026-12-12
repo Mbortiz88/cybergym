@@ -959,6 +959,24 @@ function changeCalendarMonth(delta) {
     calViewMonth = 0;
     calViewYear++;
   }
+
+  // Sincronizar o dia selecionado com o mês exibido (evita exibir detalhes de outro mês no rodapé)
+  const history = getCheckinHistory();
+  const prefix = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}-`;
+  const todayISO = getTodayISO();
+
+  if (todayISO.startsWith(prefix)) {
+    selectedCalDateISO = todayISO;
+  } else {
+    const monthDates = history
+      .map((item) => item && (item.isoDate || brToISO(item.date)))
+      .filter((iso) => iso && iso.startsWith(prefix))
+      .sort();
+    selectedCalDateISO = monthDates.length
+      ? monthDates[monthDates.length - 1]
+      : `${prefix}01`;
+  }
+
   renderGymRatsCalendar();
 }
 
