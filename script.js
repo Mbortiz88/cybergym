@@ -3119,3 +3119,138 @@ window.addEventListener("load", () => {
     screenObs.observe(tkdScreen, { attributes: true, attributeFilter: ["class"] });
   }
 });
+
+
+/* =========================================================
+   TAMBORES TRADICIONAIS COREANOS DE COMBATE (BUK & JANGGU) (v5.0.5)
+   ========================================================= */
+function triggerKoreanBukHit(ctx, startTime, baseFreq = 115, intensity = 0.85, duration = 0.42) {
+  // 1. Corpo grave da pele do tambor coreano (Buk - 북)
+  const bodyOsc = ctx.createOscillator();
+  const bodyGain = ctx.createGain();
+  bodyOsc.type = "sine";
+  bodyOsc.frequency.setValueAtTime(baseFreq * 1.45, startTime);
+  bodyOsc.frequency.exponentialRampToValueAtTime(baseFreq * 0.52, startTime + 0.08);
+  bodyOsc.frequency.exponentialRampToValueAtTime(baseFreq * 0.38, startTime + duration);
+
+  bodyGain.gain.setValueAtTime(0.001, startTime);
+  bodyGain.gain.linearRampToValueAtTime(0.55 * intensity, startTime + 0.008);
+  bodyGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+  bodyOsc.connect(bodyGain);
+  bodyGain.connect(ctx.destination);
+  bodyOsc.start(startTime);
+  bodyOsc.stop(startTime + duration + 0.02);
+
+  // 2. Ressonância interna de madeira do tambor (harmônico médio)
+  const woodOsc = ctx.createOscillator();
+  const woodGain = ctx.createGain();
+  woodOsc.type = "triangle";
+  woodOsc.frequency.setValueAtTime(baseFreq * 2.1, startTime);
+  woodOsc.frequency.exponentialRampToValueAtTime(baseFreq * 0.95, startTime + 0.14);
+
+  woodGain.gain.setValueAtTime(0.001, startTime);
+  woodGain.gain.linearRampToValueAtTime(0.24 * intensity, startTime + 0.005);
+  woodGain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.16);
+
+  woodOsc.connect(woodGain);
+  woodGain.connect(ctx.destination);
+  woodOsc.start(startTime);
+  woodOsc.stop(startTime + 0.18);
+
+  // 3. Estalo seco da baqueta de madeira (Chae - 채) no couro
+  const bufferSize = Math.floor(ctx.sampleRate * 0.045);
+  const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+  }
+  const noise = ctx.createBufferSource();
+  noise.buffer = noiseBuffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(950, startTime);
+  filter.Q.setValueAtTime(1.8, startTime);
+
+  const snapGain = ctx.createGain();
+  snapGain.gain.setValueAtTime(0.32 * intensity, startTime);
+  snapGain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.045);
+
+  noise.connect(filter);
+  filter.connect(snapGain);
+  snapGain.connect(ctx.destination);
+  noise.start(startTime);
+}
+
+function triggerKoreanGongAccent(ctx, startTime, intensity = 0.45) {
+  // Brilho metálico curto de Kkwaenggwari / Jing (gongo cerimonial coreano)
+  const ratios = [1, 1.41, 1.88, 2.36];
+  const base = 520;
+  ratios.forEach((r, idx) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = idx % 2 === 0 ? "sine" : "triangle";
+    osc.frequency.setValueAtTime(base * r, startTime);
+    osc.frequency.exponentialRampToValueAtTime(base * r * 0.985, startTime + 0.55);
+
+    const amp = (0.11 / (idx + 1)) * intensity;
+    gain.gain.setValueAtTime(0.001, startTime);
+    gain.gain.linearRampToValueAtTime(amp, startTime + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0008, startTime + 0.58);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(startTime);
+    osc.stop(startTime + 0.6);
+  });
+}
+
+function playTaekwonCommandSound() {
+  // Cadência rítmica tradicional coreana de arena/combate (Samulnori / Buk & Janggu):
+  // "DUNG! ... DUNG-DUNG ... DUNG-DUNG-TÁ! (com gongo final)"
+  try {
+    if (typeof unlockAudio === "function") unlockAudio();
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    const ctx = audioCtx || new AudioContext();
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+
+    const t = ctx.currentTime + 0.02;
+    // 1ª batida grave de abertura (Buk)
+    triggerKoreanBukHit(ctx, t + 0.00, 108, 0.92, 0.46);
+    // Rufar marcial tradicional (Janggu + Buk)
+    triggerKoreanBukHit(ctx, t + 0.26, 128, 0.72, 0.28);
+    triggerKoreanBukHit(ctx, t + 0.40, 112, 0.85, 0.34);
+    triggerKoreanBukHit(ctx, t + 0.56, 134, 0.78, 0.26);
+    triggerKoreanBukHit(ctx, t + 0.68, 122, 0.88, 0.30);
+    // Golpe final de vitória + gongo coreano (Jing)
+    triggerKoreanBukHit(ctx, t + 0.84, 98, 1.0, 0.62);
+    triggerKoreanGongAccent(ctx, t + 0.84, 0.55);
+  } catch {}
+}
+
+function promoteTkdBeltWithSound() {
+  const prevBelt = (document.getElementById("tkdCurrentBeltName")?.innerText || "").trim();
+  if (typeof promoteTkdBelt === "function") {
+    promoteTkdBelt();
+  }
+  const newBelt = (document.getElementById("tkdCurrentBeltName")?.innerText || "").trim();
+  // Dispara a cadência de tambores coreanos sempre que a faixa avançar
+  if (!prevBelt || newBelt !== prevBelt) {
+    playTaekwonCommandSound();
+  }
+}
+
+function registerTkdCheckinWithSound() {
+  const prevSessions = (document.getElementById("tkdTotalSessions")?.innerText || "").trim();
+  if (typeof registerTkdCheckin === "function") {
+    registerTkdCheckin();
+  }
+  const newSessions = (document.getElementById("tkdTotalSessions")?.innerText || "").trim();
+  if (!prevSessions || newSessions !== prevSessions) {
+    playTaekwonCommandSound();
+  }
+}
