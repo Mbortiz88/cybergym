@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>Matheus Ortiz Fitness • CyberHUD v4.6.5</title>
+    <title>Matheus Ortiz Fitness • CyberHUD v5.0.0</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="icon-512.jpg" />
     <meta name="theme-color" content="#04070d" />
@@ -26,7 +26,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="tkd.css" />
-    <link rel="stylesheet" href="iphone-polish.css?v=4.6.5" />
+    <link rel="stylesheet" href="iphone-polish.css?v=5.0.0" />
   </head>
   <body>
     <div class="scanline"></div>
@@ -41,7 +41,7 @@
         </svg>
         <h1>Matheus Ortiz <span>Fitness</span></h1>
       </div>
-      <div class="subtitle">CyberHUD v4.6.5 • ABCDE // Cloud Sync</div>
+      <div class="subtitle">CyberHUD v5.0.0 • ABCDE // Cloud Sync</div>
     </header>
 
     <div id="homeScreen" class="app-screen active">
@@ -64,17 +64,65 @@
       <div class="dash-section-card tkd-belt-card" id="tkdBeltCard">
         <div class="cal-card-header">
           <div
-            class="dash-section-title"
+            class="dash-section-title tkd-title-with-flag"
             style="border: none; padding: 0; margin: 0"
           >
-            🥋 GRADUAÇÃO &amp; FAIXAS (WTF)
+            <span class="kr-flag-badge" title="República da Coreia • 태극기 (Taegeukgi)" aria-hidden="true">
+              <svg viewBox="0 0 72 48" width="34" height="23">
+                <defs>
+                  <linearGradient id="krFlagSheen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+                    <stop offset="50%" stop-color="#ffffff" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0.14"/>
+                  </linearGradient>
+                </defs>
+                <rect width="72" height="48" rx="4" fill="#ffffff"/>
+                <!-- Taegeuk (círculo central dividido em Vermelho #CD2E3A e Azul #0047A0) -->
+                <g transform="translate(36,24) rotate(33.69)">
+                  <path d="M -12,0 A 12,12 0 0,1 12,0 A 6,6 0 0,1 0,0 A 6,6 0 0,0 -12,0 Z" fill="#CD2E3A"/>
+                  <path d="M 12,0 A 12,12 0 0,1 -12,0 A 6,6 0 0,1 0,0 A 6,6 0 0,0 12,0 Z" fill="#0047A0"/>
+                </g>
+                <!-- 4 Trigramas Oficiais (Geon, Gam, Gon, Ri) -->
+                <g fill="#111111">
+                  <!-- Geon (Céu - superior esquerdo: 3 barras inteiras) -->
+                  <g transform="translate(15,10) rotate(-56.31)">
+                    <rect x="-6" y="-5" width="12" height="2.2" rx="0.4"/>
+                    <rect x="-6" y="-1.1" width="12" height="2.2" rx="0.4"/>
+                    <rect x="-6" y="2.8" width="12" height="2.2" rx="0.4"/>
+                  </g>
+                  <!-- Gon (Terra - inferior direito: 3 barras partidas) -->
+                  <g transform="translate(57,38) rotate(-56.31)">
+                    <rect x="-6" y="-5" width="5.1" height="2.2" rx="0.4"/><rect x="0.9" y="-5" width="5.1" height="2.2" rx="0.4"/>
+                    <rect x="-6" y="-1.1" width="5.1" height="2.2" rx="0.4"/><rect x="0.9" y="-1.1" width="5.1" height="2.2" rx="0.4"/>
+                    <rect x="-6" y="2.8" width="5.1" height="2.2" rx="0.4"/><rect x="0.9" y="2.8" width="5.1" height="2.2" rx="0.4"/>
+                  </g>
+                  <!-- Gam (Água - superior direito: partida, inteira, partida) -->
+                  <g transform="translate(57,10) rotate(56.31)">
+                    <rect x="-6" y="-5" width="5.1" height="2.2" rx="0.4"/><rect x="0.9" y="-5" width="5.1" height="2.2" rx="0.4"/>
+                    <rect x="-6" y="-1.1" width="12" height="2.2" rx="0.4"/>
+                    <rect x="-6" y="2.8" width="5.1" height="2.2" rx="0.4"/><rect x="0.9" y="2.8" width="5.1" height="2.2" rx="0.4"/>
+                  </g>
+                  <!-- Ri (Fogo - inferior esquerdo: inteira, partida, inteira) -->
+                  <g transform="translate(15,38) rotate(56.31)">
+                    <rect x="-6" y="-5" width="12" height="2.2" rx="0.4"/>
+                    <rect x="-6" y="-1.1" width="5.1" height="2.2" rx="0.4"/><rect x="0.9" y="-1.1" width="5.1" height="2.2" rx="0.4"/>
+                    <rect x="-6" y="2.8" width="12" height="2.2" rx="0.4"/>
+                  </g>
+                </g>
+                <rect width="72" height="48" rx="4" fill="url(#krFlagSheen)"/>
+              </svg>
+            </span>
+            <div class="tkd-flag-title-stack">
+              <span class="tkd-flag-sub">KOREA // 태극기</span>
+              <span>GRADUAÇÃO &amp; FAIXAS</span>
+            </div>
           </div>
           <span class="cdd-badge active-checkin" id="tkdCurrentGubBadge"
             >10º GUB</span
           >
         </div>
 
-        <div class="tkd-belt-showcase">
+        <div class="tkd-belt-showcase tkd-connected-showcase">
           <div class="tkd-belt-box current">
             <span class="tkd-box-label">FAIXA ATUAL</span>
             <div class="tkd-belt-visual" id="tkdCurrentBeltVisual"></div>
@@ -82,7 +130,11 @@
             <small id="tkdCurrentBeltSub">10º Gub • Iniciante</small>
           </div>
 
-          <div class="tkd-arrow-next">➔</div>
+          <div class="tkd-energy-connector" aria-hidden="true">
+            <span class="tkd-energy-line"></span>
+            <span class="tkd-energy-node">⚡</span>
+            <span class="tkd-energy-line"></span>
+          </div>
 
           <div class="tkd-belt-box next">
             <span class="tkd-box-label">PRÓXIMO NÍVEL</span>
@@ -97,7 +149,11 @@
             <span>PRONTIDÃO TÉCNICA PARA O EXAME</span>
             <strong id="tkdReadinessPct">0%</strong>
           </div>
-          <div class="progress-track">
+          <div class="tkd-hud-segments" id="tkdHudSegments" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="progress-track tkd-hidden-track">
             <div
               class="progress-fill"
               id="tkdReadinessFill"
@@ -122,16 +178,19 @@
         </div>
       </div>
 
-      <div class="dash-stats-grid three-cols" id="tkdStatsGrid">
-        <div class="dash-stat-box">
+      <div class="dash-stats-grid three-cols tkd-cyber-stats" id="tkdStatsGrid">
+        <div class="dash-stat-box tkd-hud-stat" data-kr="수련">
+          <span class="tkd-stat-code">LOG // 01</span>
           <span class="dash-stat-label">Aulas na Faixa</span>
           <span class="dash-stat-value" id="tkdSessionsInBelt">0</span>
         </div>
-        <div class="dash-stat-box">
+        <div class="dash-stat-box tkd-hud-stat" data-kr="도장">
+          <span class="tkd-stat-code">TOTAL // 02</span>
           <span class="dash-stat-label">Aulas Totais</span>
           <span class="dash-stat-value" id="tkdTotalSessions">0</span>
         </div>
-        <div class="dash-stat-box">
+        <div class="dash-stat-box tkd-hud-stat" data-kr="품새">
+          <span class="tkd-stat-code">SKILL // 03</span>
           <span class="dash-stat-label">Técnicas OK</span>
           <span class="dash-stat-value" id="tkdTechCount">0/0</span>
         </div>
@@ -147,10 +206,16 @@
           </div>
           <span class="cdd-badge active-checkin">DOJANG</span>
         </div>
-        <p class="dash-desc" style="margin-bottom: 10px">
-          Registre sua aula de Taekwondo diretamente no calendário de frequência
-          e some treinos na faixa atual.
+        <p class="dash-desc" style="margin-bottom: 8px">
+          Selecione o foco rápido ou digite abaixo para somar na faixa atual e
+          marcar no calendário.
         </p>
+        <div class="tkd-focus-chips" id="tkdFocusChips">
+          <button type="button" class="tkd-focus-chip" onclick="applyTkdQuickFocus('🥋 Chutes / Chagi')">🥋 Chutes / Chagi</button>
+          <button type="button" class="tkd-focus-chip" onclick="applyTkdQuickFocus('📐 Poomsae (Formas)')">📐 Poomsae</button>
+          <button type="button" class="tkd-focus-chip" onclick="applyTkdQuickFocus('⚡ Luta / Kyorugi')">⚡ Luta / Kyorugi</button>
+          <button type="button" class="tkd-focus-chip" onclick="applyTkdQuickFocus('🤸 Elasticidade &amp; Base')">🤸 Elasticidade</button>
+        </div>
         <div class="tkd-checkin-row">
           <input
             type="text"
@@ -198,36 +263,135 @@
         </div>
       </div>
 
-      <div class="dash-section-card">
+      <!-- CONTAGEM OFICIAL EM COREANO (1 A 10) -->
+      <div class="dash-section-card tkd-counting-card">
         <div class="cal-card-header">
           <div
             class="dash-section-title"
             style="border: none; padding: 0; margin: 0"
           >
-            🎯 CURRÍCULO TÉCNICO &amp; POOMSAE
+            🇰🇷 CONTAGEM EM COREANO (1–10)
           </div>
-          <span class="cdd-badge active-checkin" id="tkdCurriculumBeltTag"
-            >10º GUB • BRANCA</span
+          <button
+            type="button"
+            class="tkd-count-seq-btn"
+            id="tkdCountSeqBtn"
+            onclick="playKoreanCountSequence()"
           >
+            ▶ CONTAR 1–10
+          </button>
         </div>
         <p class="dash-desc" style="margin-bottom: 10px">
-          Marque as técnicas que você já domina para o próximo exame de faixa.
+          Toque em cada número para ouvir a pronúncia no Dojang ou pratique a sequência completa.
         </p>
-        <div id="tkdChecklistContainer" class="tkd-checklist"></div>
+        <div class="tkd-kr-numbers-grid" id="tkdKrNumbersGrid">
+          <button type="button" class="tkd-kr-num-btn" data-num="1" onclick="speakKoreanNumber(1, '하나', 'Hana')">
+            <span class="kr-n-digit">01</span>
+            <strong class="kr-n-hangul">하나</strong>
+            <span class="kr-n-roman">HANA</span>
+          </button>
+          <button type="button" class="tkd-kr-num-btn" data-num="2" onclick="speakKoreanNumber(2, '둘', 'Dul')">
+            <span class="kr-n-digit">02</span>
+            <strong class="kr-n-hangul">둘</strong>
+            <span class="kr-n-roman">DUL</span>
+          </button>
+          <button type="button" class="tkd-kr-num-btn" data-num="3" onclick="speakKoreanNumber(3, '셋', 'Set')">
+            <span class="kr-n-digit">03</span>
+            <strong class="kr-n-hangul">셋</strong>
+            <span class="kr-n-roman">SET</span>
+          </button>
+          <button type="button" class="tkd-kr-num-btn" data-num="4" onclick="speakKoreanNumber(4, '넷', 'Net')">
+            <span class="kr-n-digit">04</span>
+            <strong class="kr-n-hangul">넷</strong>
+            <span class="kr-n-roman">NET</span>
+          </button>
+          <button type="button" class="tkd-kr-num-btn" data-num="5" onclick="speakKoreanNumber(5, '다섯', 'Daseot')">
+            <span class="kr-n-digit">05</span>
+            <strong class="kr-n-hangul">다섯</strong>
+            <span class="kr-n-roman">DASEOT</span>
+          </button>
+          <button type="button" class="tkd-kr-num-btn" data-num="6" onclick="speakKoreanNumber(6, '여섯', 'Yeoseot')">
+            <span class="kr-n-digit">06</span>
+            <strong class="kr-n-hangul">여섯</strong>
+            <span class="kr-n-roman">YEOSEOT</span>
+          </button>
+          <button type="button" class="tkd-kr-num-btn" data-num="7" onclick="speakKoreanNumber(7, '일곱', 'Ilgop')">
+            <span class="kr-n-digit">07</span>
+            <strong class="kr-n-hangul">일곱</strong>
+            <span class="kr-n-roman">ILGOP</span>
+          </button>
+          <button type="button" class="tkd-kr-num-btn" data-num="8" onclick="speakKoreanNumber(8, '여덟', 'Yeodeol')">
+            <span class="kr-n-digit">08</span>
+            <strong class="kr-n-hangul">여덟</strong>
+            <span class="kr-n-roman">YEODEOL</span>
+          </button>
+          <button type="button" class="tkd-kr-num-btn" data-num="9" onclick="speakKoreanNumber(9, '아홉', 'Ahop')">
+            <span class="kr-n-digit">09</span>
+            <strong class="kr-n-hangul">아홉</strong>
+            <span class="kr-n-roman">AHOP</span>
+          </button>
+          <button type="button" class="tkd-kr-num-btn" data-num="10" onclick="speakKoreanNumber(10, '열', 'Yeol')">
+            <span class="kr-n-digit">10</span>
+            <strong class="kr-n-hangul">열</strong>
+            <span class="kr-n-roman">YEOL</span>
+          </button>
+        </div>
+        <div class="tkd-kr-callout" id="tkdKrCallout">
+          <span class="callout-tag">COMANDO DO MESTRE</span>
+          <strong id="tkdKrCalloutText">차렷 (Charyeot) • 경례 (Kyung Ree) • 준비 (Joonbi)</strong>
+        </div>
+      </div>
 
-        <div class="tkd-add-custom-box">
+      <!-- CURRÍCULO TÉCNICO & POOMSAE — PAINEL ORIENTAL DOJANG -->
+      <div class="dash-section-card tkd-arsenal-card tkd-oriental-dojang-card">
+        <div class="tkd-dojang-header">
+          <div class="tkd-dojang-title-group">
+            <div class="tkd-dojang-kicker">
+              <span class="tkd-kicker-kr">품새 · 기본동작 · 겨루기</span>
+              <span class="tkd-kicker-dot">•</span>
+              <span>DOJANG CURRICULUM</span>
+            </div>
+            <div class="tkd-dojang-main-title">
+              CURRÍCULO TÉCNICO &amp; POOMSAE
+            </div>
+          </div>
+
+          <div class="tkd-dojang-right-badges">
+            <span class="cdd-badge active-checkin" id="tkdCurriculumBeltTag"
+              >10º GUB • BRANCA</span
+            >
+            <div class="tkd-hanko-seal" title="Selo Oficial Dojang Taekwondo">
+              <span>태권</span>
+              <span>도장</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tkd-dojang-mastery-bar">
+          <div class="tkd-mastery-info">
+            <span>DOMÍNIO TÉCNICO DA GRADUAÇÃO</span>
+            <strong id="tkdArsenalMasteryLabel">0 / 0 DOMINADAS</strong>
+          </div>
+          <div class="tkd-mastery-track">
+            <div class="tkd-mastery-fill" id="tkdArsenalMasteryFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="tkdChecklistContainer" class="tkd-checklist tkd-combat-modules"></div>
+
+        <div class="tkd-add-custom-box tkd-dojang-add-box">
           <input
             type="text"
             id="tkdCustomTechInput"
             class="tkd-text-input"
-            placeholder="Adicionar movimento ou observação do mestre..."
+            placeholder="Adicionar técnica, chute ou observação do mestre..."
           />
           <button
             type="button"
-            class="btn-backup import"
+            class="btn-backup import tkd-dojang-add-btn"
             onclick="addCustomTkdTech()"
           >
-            + ADD
+            + TÉCNICA
           </button>
         </div>
       </div>
@@ -831,7 +995,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-    <script src="script.js?v=4.6.5"></script>
+    <script src="script.js?v=5.0.0"></script>
     <script src="tkd.js"></script>
 
     <input
