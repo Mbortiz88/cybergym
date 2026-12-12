@@ -2818,3 +2818,304 @@ document.addEventListener("DOMContentLoaded", () => {
   initApp();
   initFirebaseCloud();
 });
+
+
+/* =========================================================
+   CYBERHUD TKD VISUAL SYNC (v4.7.0)
+   Sincroniza energia da faixa ativa, segmentos de prontidão
+   e estado de 100% sem alterar tkd.js
+   ========================================================= */
+function syncTkdCyberHudVisuals() {
+  const tkdScreen = document.getElementById("tkdScreen");
+  const beltCard = document.getElementById("tkdBeltCard");
+  if (!tkdScreen || !beltCard) return;
+
+  // 1. Detectar cor dominante da faixa atual
+  const beltNameEl = document.getElementById("tkdCurrentBeltName");
+  const beltVisEl = document.getElementById("tkdCurrentBeltVisual");
+  const rawName = (beltNameEl ? beltNameEl.innerText : "").toUpperCase();
+
+  let glowRgb = "0, 229, 255"; // padrão ciano/branca
+  if (rawName.includes("CINZA")) glowRgb = "168, 184, 204";
+  else if (rawName.includes("AMAREL")) glowRgb = "255, 214, 10";
+  else if (rawName.includes("VERDE")) glowRgb = "0, 230, 118";
+  else if (rawName.includes("AZUL")) glowRgb = "41, 121, 255";
+  else if (rawName.includes("VERMELH")) glowRgb = "255, 42, 85";
+  else if (rawName.includes("PRET") || rawName.includes("DAN")) glowRgb = "255, 196, 0";
+  else if (beltVisEl && beltVisEl.style.backgroundColor) {
+    const m = beltVisEl.style.backgroundColor.match(/\d+,\s*\d+,\s*\d+/);
+    if (m) glowRgb = m[0];
+  }
+
+  tkdScreen.style.setProperty("--tkd-belt-rgb", glowRgb);
+
+  // 2. Atualizar os 10 blocos segmentados de prontidão técnica
+  const pctEl = document.getElementById("tkdReadinessPct");
+  const segWrap = document.getElementById("tkdHudSegments");
+  const promoteBtn = beltCard.querySelector(".tkd-belt-controls button");
+
+  if (pctEl && segWrap) {
+    const pctNum = Math.max(
+      0,
+      Math.min(100, parseInt(pctEl.innerText.replace(/[^0-9]/g, ""), 10) || 0),
+    );
+    const activeBlocks = Math.round(pctNum / 10);
+    const blocks = segWrap.querySelectorAll("span");
+    blocks.forEach((b, idx) => {
+      b.classList.toggle("active", idx < activeBlocks);
+      b.classList.toggle("complete", pctNum >= 100);
+    });
+
+    if (promoteBtn) {
+      promoteBtn.classList.toggle("tkd-ready-pulse", pctNum >= 100);
+    }
+  }
+}
+
+window.addEventListener("load", () => {
+  syncTkdCyberHudVisuals();
+  const tkdScreen = document.getElementById("tkdScreen");
+  if (tkdScreen && typeof MutationObserver !== "undefined") {
+    let scheduled = false;
+    const obs = new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        syncTkdCyberHudVisuals();
+      });
+    });
+    obs.observe(tkdScreen, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["style", "class"],
+    });
+  }
+});
+
+
+/* =========================================================
+   CHIPS RÁPIDOS DE FOCO & CATEGORIZAÇÃO TÉCNICA TKD (v4.7.1)
+   ========================================================= */
+function applyTkdQuickFocus(focusText) {
+  const input = document.getElementById("tkdSessionFocusInput");
+  if (!input) return;
+  const currentVal = input.value.trim();
+  if (!currentVal) {
+    input.value = focusText;
+  } else if (!currentVal.includes(focusText)) {
+    input.value = `${currentVal} • ${focusText}`;
+  }
+  document.querySelectorAll(".tkd-focus-chip").forEach((btn) => {
+    btn.classList.toggle("active", input.value.includes(btn.innerText.trim()));
+  });
+}
+
+const KOREAN_NUMBERS_DATA = [
+  { num: 1, hangul: "하나", roman: "HANA" },
+  { num: 2, hangul: "둘", roman: "DUL" },
+  { num: 3, hangul: "셋", roman: "SET" },
+  { num: 4, hangul: "넷", roman: "NET" },
+  { num: 5, hangul: "다섯", roman: "DASEOT" },
+  { num: 6, hangul: "여섯", roman: "YEOSEOT" },
+  { num: 7, hangul: "일곱", roman: "ILGOP" },
+  { num: 8, hangul: "여덟", roman: "YEODEOL" },
+  { num: 9, hangul: "아홉", roman: "AHOP" },
+  { num: 10, hangul: "열", roman: "YEOL" },
+];
+
+let krSeqTimer = null;
+
+function highlightKrNumberBtn(num) {
+  document.querySelectorAll(".tkd-kr-num-btn").forEach((btn) => {
+    btn.classList.toggle("speaking", Number(btn.dataset.num) === Number(num));
+  });
+}
+
+function speakKoreanNumber(num, hangul, roman) {
+  highlightKrNumberBtn(num);
+  const calloutEl = document.getElementById("tkdKrCalloutText");
+  if (calloutEl) {
+    calloutEl.textContent = `${String(num).padStart(2, "0")} • ${hangul} (${roman})`;
+  }
+
+  try {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(hangul);
+      utter.lang = "ko-KR";
+      utter.rate = 0.92;
+      utter.onend = () => highlightKrNumberBtn(0);
+      utter.onerror = () => highlightKrNumberBtn(0);
+      window.speechSynthesis.speak(utter);
+      setTimeout(() => highlightKrNumberBtn(0), 1100);
+      return;
+    }
+  } catch {}
+
+  setTimeout(() => highlightKrNumberBtn(0), 750);
+}
+
+function playKoreanCountSequence() {
+  const btn = document.getElementById("tkdCountSeqBtn");
+  if (krSeqTimer) {
+    clearInterval(krSeqTimer);
+    krSeqTimer = null;
+    highlightKrNumberBtn(0);
+    if (btn) btn.textContent = "▶ CONTAR 1–10";
+    return;
+  }
+
+  if (btn) btn.textContent = "⏹ PARAR";
+  let idx = 0;
+
+  const step = () => {
+    if (idx >= KOREAN_NUMBERS_DATA.length) {
+      clearInterval(krSeqTimer);
+      krSeqTimer = null;
+      highlightKrNumberBtn(0);
+      if (btn) btn.textContent = "▶ CONTAR 1–10";
+      const calloutEl = document.getElementById("tkdKrCalloutText");
+      if (calloutEl) {
+        calloutEl.textContent = "차렷 (Charyeot) • 경례 (Kyung Ree) • 준비 (Joonbi)";
+      }
+      return;
+    }
+    const item = KOREAN_NUMBERS_DATA[idx];
+    speakKoreanNumber(item.num, item.hangul, item.roman);
+    idx++;
+  };
+
+  step();
+  krSeqTimer = setInterval(step, 1050);
+}
+
+function getKoreanMartialTerm(rawText) {
+  const t = (rawText || "").toUpperCase();
+  if (t.includes("AP CHAGI") || t.includes("FRONTAL")) return { kr: "앞차기", roman: "AP CHAGI" };
+  if (t.includes("DOLLYO") || t.includes("CIRCULAR") || t.includes("SEMICIRCULAR")) return { kr: "돌려차기", roman: "DOLLYO CHAGI" };
+  if (t.includes("YOP CHAGI") || t.includes("LATERAL")) return { kr: "옆차기", roman: "YOP CHAGI" };
+  if (t.includes("NAERYO") || t.includes("DESCENDENTE") || t.includes("MACHADO")) return { kr: "내려차기", roman: "NAERYO CHAGI" };
+  if (t.includes("DWIT CHAGI") || t.includes("COICE") || t.includes("TRÁS")) return { kr: "뒷차기", roman: "DWIT CHAGI" };
+  if (t.includes("ARAE MAKI") || t.includes("DEFESA BAIXA")) return { kr: "아래막기", roman: "ARAE MAKI" };
+  if (t.includes("MOMTONG MAKI") || t.includes("DEFESA MÉDIA") || t.includes("DEFESA MEDIA")) return { kr: "몸통막기", roman: "MOMTONG MAKI" };
+  if (t.includes("OLGUL MAKI") || t.includes("DEFESA ALTA")) return { kr: "얼굴막기", roman: "OLGUL MAKI" };
+  if (t.includes("JIREUGI") || t.includes("SOCO")) return { kr: "지르기", roman: "JIREUGI" };
+  if (t.includes("SEOGI") || t.includes("BASE") || t.includes("POSTURA")) return { kr: "서기", roman: "SEOGI" };
+  if (t.includes("TAEGEUK") || t.includes("POOMSAE") || t.includes("FORMA")) return { kr: "품새 · 태극", roman: "POOMSAE" };
+  if (t.includes("KIBON")) return { kr: "기본동작", roman: "KIBON DONGJAK" };
+  if (t.includes("KYORUGI") || t.includes("LUTA") || t.includes("COMBATE")) return { kr: "겨루기", roman: "KYORUGI" };
+  return { kr: "태권 기술", roman: "TAEKWONDO" };
+}
+
+function enhanceTkdChecklistBadges() {
+  const list = document.getElementById("tkdChecklistContainer");
+  if (!list) return;
+  const items = list.children;
+  let totalCount = items.length;
+  let doneCount = 0;
+
+  for (let i = 0; i < items.length; i++) {
+    const el = items[i];
+    const isChecked =
+      el.classList.contains("done") ||
+      el.classList.contains("completed") ||
+      Boolean(el.querySelector("input:checked"));
+    if (isChecked) doneCount++;
+    el.classList.toggle("tkd-mod-done", isChecked);
+
+    if (el.dataset.hudEnhanced === "1") {
+      const statusBadge = el.querySelector(".tkd-mod-status-pill");
+      if (statusBadge) {
+        statusBadge.textContent = isChecked ? "✓ DOMINADO" : "EM TREINO";
+      }
+      continue;
+    }
+    el.dataset.hudEnhanced = "1";
+
+    const txt = (el.innerText || "").toUpperCase();
+    const krTerm = getKoreanMartialTerm(txt);
+    let tagLabel = "COMBATE";
+    let tagClass = "tkd-tag-tech";
+    if (
+      txt.includes("POOMSAE") ||
+      txt.includes("TAEGEUK") ||
+      txt.includes("FORMA") ||
+      txt.includes("KIBON")
+    ) {
+      tagLabel = "POOMSAE";
+      tagClass = "tkd-tag-poomsae";
+    } else if (txt.includes("CHAGI") || txt.includes("CHUTE")) {
+      tagLabel = "CHAGI";
+      tagClass = "tkd-tag-kick";
+    } else if (
+      txt.includes("MAKI") ||
+      txt.includes("DEFESA") ||
+      txt.includes("JIREUGI") ||
+      txt.includes("SOCO") ||
+      txt.includes("SEOGI") ||
+      txt.includes("BASE")
+    ) {
+      tagLabel = "BASE / DEFESA";
+      tagClass = "tkd-tag-base";
+    }
+
+    const metaRow = document.createElement("div");
+    metaRow.className = "tkd-module-meta-bar";
+    metaRow.innerHTML = `
+      <div class="tkd-mod-left-meta">
+        <span class="tkd-mod-index">${String(i + 1).padStart(2, "0")}</span>
+        <span class="tkd-mod-kr-term">${krTerm.kr} <small>• ${krTerm.roman}</small></span>
+      </div>
+      <div class="tkd-mod-right-meta">
+        <span class="tkd-item-cat-pill ${tagClass}">${tagLabel}</span>
+        <span class="tkd-mod-status-pill">${isChecked ? "✓ DOMINADO" : "EM TREINO"}</span>
+      </div>
+    `;
+    el.insertBefore(metaRow, el.firstChild);
+  }
+
+  const labelEl = document.getElementById("tkdArsenalMasteryLabel");
+  const fillEl = document.getElementById("tkdArsenalMasteryFill");
+  if (labelEl) {
+    labelEl.textContent = `${doneCount} / ${totalCount} DOMINADAS`;
+  }
+  if (fillEl) {
+    const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+    fillEl.style.width = `${pct}%`;
+  }
+}
+
+const _origSyncTkdCyberHudVisuals = syncTkdCyberHudVisuals;
+syncTkdCyberHudVisuals = function () {
+  _origSyncTkdCyberHudVisuals();
+  enhanceTkdChecklistBadges();
+};
+
+
+/* =========================================================
+   ISOLAMENTO DE TEMA MARCIAL (MODO DOJANG) NA ABA TKD (v5.0.0)
+   ========================================================= */
+function syncTkdThemeIsolation() {
+  const tkdScreen = document.getElementById("tkdScreen");
+  if (!tkdScreen) return;
+  const isTkdOpen = tkdScreen.classList.contains("active");
+  document.body.classList.toggle("tkd-theme-active", isTkdOpen);
+}
+
+const _origSyncTkdCyberHudVisualsV5 = syncTkdCyberHudVisuals;
+syncTkdCyberHudVisuals = function () {
+  _origSyncTkdCyberHudVisualsV5();
+  syncTkdThemeIsolation();
+};
+
+window.addEventListener("load", () => {
+  syncTkdThemeIsolation();
+  const tkdScreen = document.getElementById("tkdScreen");
+  if (tkdScreen && typeof MutationObserver !== "undefined") {
+    const screenObs = new MutationObserver(() => syncTkdThemeIsolation());
+    screenObs.observe(tkdScreen, { attributes: true, attributeFilter: ["class"] });
+  }
+});
