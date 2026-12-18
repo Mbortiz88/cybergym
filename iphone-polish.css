@@ -3150,3 +3150,65 @@ body.tkd-theme-active .timer-pill:not(.stop) {
   border-radius: 12px !important;
   min-height: 48px !important;
 }
+
+
+/* =========================================================
+   v5.3.7 — CORREÇÃO DE ALINHAMENTO E DATA NO iPHONE (iOS)
+   ========================================================= */
+.manual-checkin-hud-card .mc-hud-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 10px !important;
+  align-items: end !important;
+}
+
+.manual-checkin-hud-card .mc-field {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.manual-checkin-hud-card .mc-field label {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  margin-bottom: 5px !important;
+}
+
+.manual-checkin-hud-card .mc-select-wrap {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.manual-checkin-hud-card .mc-hud-select,
+.manual-checkin-hud-card .mc-hud-input {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 42px !important;
+  box-sizing: border-box !important;
+}
+
+/* Correção específica para o <input type="date"> não vazar para fora do card no iOS Safari */
+.manual-checkin-hud-card input[type="date"].mc-hud-input {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 10px !important;
+  font-size: 12.5px !important;
+  text-align: left !important;
+  overflow: hidden !important;
+}
+
+.manual-checkin-hud-card input[type="date"].mc-hud-input::-webkit-date-and-time-value {
+  text-align: left !important;
+  min-height: 1.2em !important;
+  margin: 0 !important;
+}
+
+.manual-checkin-hud-card .btn-backup.export {
+  font-size: 13.5px !important;
+  padding: 12px 14px !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
