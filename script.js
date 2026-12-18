@@ -722,30 +722,84 @@ function unlockAudio() {
   } catch (e) {}
 }
 
+function triggerSingleBoxingBellHit(ctx, startTime, intensity = 1.0, sustain = 1.35) {
+  // Sino clássico brilhante de ringue de boxe (fundamental aguda F#6 / ~1480 Hz + parciais metálicos de aço/latão)
+  const base = 1480.0; // F#6 — timbre agudo, metálico e cortante clássico de sino de boxe
+  const partials = [
+    { ratio: 1.0,   detune:  0,  amp: 0.42, dur: sustain * 1.15, type: "sine" },
+    { ratio: 1.008, detune:  6,  amp: 0.24, dur: sustain * 1.05, type: "sine" }, // shimmer/batimento de metal
+    { ratio: 1.50,  detune: -4,  amp: 0.18, dur: sustain * 0.85, type: "sine" },
+    { ratio: 2.00,  detune:  3,  amp: 0.26, dur: sustain * 0.72, type: "sine" },
+    { ratio: 2.756, detune: -6,  amp: 0.22, dur: sustain * 0.55, type: "triangle" },
+    { ratio: 3.45,  detune:  8,  amp: 0.14, dur: sustain * 0.38, type: "sine" },
+  ];
+
+  // Filtro passa-alta suave para remover qualquer sobra de grave/abafado
+  const hpMaster = ctx.createBiquadFilter();
+  hpMaster.type = "highpass";
+  hpMaster.frequency.setValueAtTime(950, startTime);
+
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.85 * intensity, startTime);
+
+  hpMaster.connect(master);
+  master.connect(ctx.destination);
+
+  partials.forEach((p) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = p.type;
+    osc.frequency.setValueAtTime(base * p.ratio, startTime);
+    osc.detune.setValueAtTime(p.detune, startTime);
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(p.amp, startTime + 0.002);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + p.dur);
+
+    osc.connect(gain);
+    gain.connect(hpMaster);
+    osc.start(startTime);
+    osc.stop(startTime + p.dur + 0.03);
+  });
+
+  // Estalo agudo do martelo de metal batendo no sino
+  const bufLen = Math.floor(ctx.sampleRate * 0.02);
+  const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufLen; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.16));
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+
+  const bp = ctx.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.setValueAtTime(4200, startTime);
+  bp.Q.setValueAtTime(2.6, startTime);
+
+  const hitGain = ctx.createGain();
+  hitGain.gain.setValueAtTime(0.42 * intensity, startTime);
+  hitGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.02);
+
+  src.connect(bp);
+  bp.connect(hitGain);
+  hitGain.connect(master);
+  src.start(startTime);
+}
+
 function playSynthBell() {
+  // Sino clássico agudo e cortante de luta de boxe: 3 batidas rápidas ("DING! DING! DING!")
   try {
     unlockAudio();
     if (!audioCtx) return;
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
 
-    const now = audioCtx.currentTime;
-    const notes = [880, 1174.66, 1318.51];
-
-    notes.forEach((freq, idx) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-
-      gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.32, now + idx * 0.14 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.65);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(now + idx * 0.14);
-      osc.stop(now + idx * 0.14 + 0.7);
-    });
+    const now = audioCtx.currentTime + 0.015;
+    triggerSingleBoxingBellHit(audioCtx, now + 0.00, 1.00, 0.85);
+    triggerSingleBoxingBellHit(audioCtx, now + 0.22, 0.94, 0.85);
+    triggerSingleBoxingBellHit(audioCtx, now + 0.44, 1.06, 1.55);
   } catch (e) {}
 }
 
@@ -815,13 +869,13 @@ function checkLiveExercisePR(exIndex) {
   if (sessionCheckedMax > 0 && sessionCheckedMax > savedPR) {
     prBadge.classList.remove("empty");
     prBadge.classList.add("new-pr-alert");
-    prBadge.innerText = `🔥 NOVO PR: ${sessionCheckedMax} KG!`;
+    prBadge.innerText = `▲ NOVO PR: ${sessionCheckedMax} KG!`;
     return true;
   } else {
     prBadge.classList.remove("new-pr-alert");
     if (savedPR > 0) {
       prBadge.classList.remove("empty");
-      prBadge.innerText = `🏆 RECORDE: ${savedPR} KG`;
+      prBadge.innerText = `◆ RECORDE: ${savedPR} KG`;
     } else {
       prBadge.classList.add("empty");
       prBadge.innerText = `SEM RECORDE SALVO`;
@@ -1007,11 +1061,26 @@ function selectCalendarDay(isoDate) {
   renderGymRatsCalendar();
 }
 
-function applyQuickSport(name, icon) {
-  const input = document.getElementById("mcActivity");
-  if (!input) return;
-  input.value = `${icon} ${name}`;
-  input.focus();
+function applyQuickSport(name) {
+  const sel = document.getElementById("mcActivity");
+  if (!sel) return;
+  sel.value = name;
+  onManualActivityChange(name);
+}
+
+function onManualActivityChange(val) {
+  const note = document.getElementById("mcNote");
+  if (!note) return;
+  const placeholders = {
+    "Taekwondo": "Ex: Treino de chutes",
+    "Corrida": "Ex: 5 km ritmo leve",
+    "Caminhada": "Ex: 40 min no parque",
+    "Futebol": "Ex: Pelada / society",
+    "Bike": "Ex: 15 km ciclovia",
+    "Beach Tênis": "Ex: Dupla na areia",
+    "Vôlei": "Ex: Treino / partida"
+  };
+  note.placeholder = placeholders[val] || "Ex: Detalhes da sessão";
 }
 
 function saveManualCheckin() {
@@ -1592,17 +1661,49 @@ function renderDashboard() {
   });
 
   statsGrid.innerHTML = `
-    <div class="dash-stat-box" onclick="openBaselineModal()" style="cursor:pointer;" title="Toque para ajustar o saldo inicial do ano">
-        <span class="dash-stat-label">Check-ins ${yearly.currentYear}</span>
-        <span class="dash-stat-value">${yearly.currentYearTotal}</span>
+    <div class="dash-stat-box dash-hud-card hud-cyan" onclick="openBaselineModal()" role="button" tabindex="0" title="Toque para ajustar o saldo inicial do ano">
+        <div class="dash-hud-top">
+            <span class="dash-hud-code">LOG // ${yearly.currentYear}</span>
+            <svg class="dash-hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="3"/>
+                <line x1="8" y1="2.5" x2="8" y2="6"/>
+                <line x1="16" y1="2.5" x2="16" y2="6"/>
+                <line x1="3" y1="9.5" x2="21" y2="9.5"/>
+                <polyline points="8.5 15 11 17.5 16 12.5"/>
+            </svg>
+        </div>
+        <span class="dash-stat-label">Check-ins</span>
+        <div class="dash-hud-value-row">
+            <span class="dash-stat-value">${yearly.currentYearTotal}</span>
+            <span class="dash-hud-unit">SESS</span>
+        </div>
     </div>
-    <div class="dash-stat-box">
-        <span class="dash-stat-label">Sequência Atual</span>
-        <span class="dash-stat-value streak-accent">🔥 ${streak}d</span>
+    <div class="dash-stat-box dash-hud-card hud-amber">
+        <div class="dash-hud-top">
+            <span class="dash-hud-code">STRK // ON</span>
+            <svg class="dash-hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 11.5 14 10.5 22 21 10 12.5 10 13 2"/>
+            </svg>
+        </div>
+        <span class="dash-stat-label">Sequência</span>
+        <div class="dash-hud-value-row">
+            <span class="dash-stat-value streak-accent">${streak}</span>
+            <span class="dash-hud-unit">DIAS</span>
+        </div>
     </div>
-    <div class="dash-stat-box">
-        <span class="dash-stat-label">Recordes (PRs)</span>
-        <span class="dash-stat-value">${totalPRs}</span>
+    <div class="dash-stat-box dash-hud-card hud-emerald">
+        <div class="dash-hud-top">
+            <span class="dash-hud-code">PEAK // PR</span>
+            <svg class="dash-hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+            </svg>
+        </div>
+        <span class="dash-stat-label">Recordes</span>
+        <div class="dash-hud-value-row">
+            <span class="dash-stat-value">${totalPRs}</span>
+            <span class="dash-hud-unit">PRs</span>
+        </div>
     </div>`;
 
   const seasonsBox = document.getElementById("annualSeasonsBox");
@@ -1911,16 +2012,16 @@ function renderWorkout(k) {
     const pr = getExercisePR(ex.name);
     const prHtml =
       pr && pr > 0
-        ? `<span class="pr-tag" id="pr_badge_${i}">🏆 RECORDE: ${pr} KG</span>`
+        ? `<span class="pr-tag" id="pr_badge_${i}">◆ RECORDE: ${pr} KG</span>`
         : `<span class="pr-tag empty" id="pr_badge_${i}">SEM RECORDE SALVO</span>`;
 
     const drawerId = `ex_img_${i}`;
     const imgBtnHtml = ex.img
-      ? `<button type="button" class="btn-img-toggle" onclick="toggleImgDrawer('${drawerId}', this)">👁️ EXECUÇÃO</button>`
+      ? `<button type="button" class="btn-img-toggle" onclick="toggleImgDrawer('${drawerId}', this)"><svg class="ex-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>EXECUÇÃO</button>`
       : "";
 
     const platesBtnHtml = ex.hasPlates
-      ? `<button type="button" class="btn-plates" onclick="openPlateModal('${ex.name}', ${i})">🏋️ ANILHAS</button>`
+      ? `<button type="button" class="btn-plates" onclick="openPlateModal('${ex.name}', ${i})"><svg class="ex-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="6" y="6" width="3" height="12" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><rect x="15" y="6" width="3" height="12" rx="1"/><rect x="19" y="9" width="3" height="6" rx="1"/></svg>ANILHAS</button>`
       : "";
 
     const imgDrawerHtml = ex.img
@@ -2110,23 +2211,23 @@ function renderWorkout(k) {
         <div class="workout-end-actions-header">
             <span class="cyber-header-title">
                 <svg class="cyber-card-svg accent-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                CONCLUIR SESSÃO
+                Concluir sessão
             </span>
-            <span class="cyber-tag-pill status-sync">GYMRATS SYNC</span>
+            <span class="cyber-tag-pill status-sync">GymRats Sync</span>
         </div>
         <div class="cyber-action-matrix">
             <button type="button" class="action-btn btn-save cyber-btn-primary" onclick="finishCurrentWorkout()">
                 <svg class="cyber-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>FINALIZAR &amp; SALVAR SESSÃO</span>
+                <span>Finalizar e Salvar</span>
             </button>
             <div class="cyber-secondary-row">
                 <button type="button" class="action-btn btn-reset cyber-btn-ghost" onclick="resetWorkout()">
                     <svg class="cyber-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                    <span>NOVA SESSÃO</span>
+                    <span>Nova sessão</span>
                 </button>
                 <button type="button" class="action-btn btn-copy cyber-btn-cyan-outline" onclick="copyWorkoutReport()">
                     <svg class="cyber-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span>COPIAR LOG</span>
+                    <span>Copiar log</span>
                 </button>
             </div>
         </div>
@@ -3274,3 +3375,35 @@ function registerTkdCheckinWithSound() {
     playTaekwonCommandSound();
   }
 }
+
+
+/* =========================================================
+   v5.3.3 — DETECTA AUTOMATICAMENTE CARD 100% CONCLUÍDO
+   ========================================================= */
+function syncCompletedExerciseCards() {
+  document.querySelectorAll(".exercise-card").forEach((card) => {
+    const rows = card.querySelectorAll(".set-row");
+    if (!rows.length) {
+      card.classList.remove("all-sets-done");
+      return;
+    }
+    const allDone = Array.from(rows).every((r) => r.classList.contains("completed"));
+    card.classList.toggle("all-sets-done", allDone);
+  });
+}
+
+(function initCompletedCardObserver() {
+  const attach = () => {
+    syncCompletedExerciseCards();
+    const target = document.getElementById("workoutView") || document.body;
+    if (target && typeof MutationObserver !== "undefined") {
+      const obs = new MutationObserver(() => syncCompletedExerciseCards());
+      obs.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    }
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attach);
+  } else {
+    attach();
+  }
+})();
