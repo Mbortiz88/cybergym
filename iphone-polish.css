@@ -1919,3 +1919,1234 @@ body.tkd-theme-active .bottom-nav button.active svg {
   color: #ffd866 !important;
   border-color: rgba(255, 216, 102, 0.55) !important;
 }
+
+
+/* =========================================================
+   v5.1.1 — POLIMENTO DO CARD "CONCLUIR SESSÃO" (FIM DE TREINO)
+   ========================================================= */
+.workout-end-actions-card,
+.workout-end-actions-card * {
+  box-sizing: border-box !important;
+}
+
+.workout-end-actions-card {
+  margin-top: 22px !important;
+  padding: 18px 16px 16px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(160deg, rgba(12, 22, 32, 0.96), rgba(7, 14, 22, 0.98)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.workout-end-actions-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding-bottom: 13px !important;
+  margin-bottom: 15px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+
+.workout-end-actions-header .cyber-header-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: #f1f5f9 !important;
+}
+
+.workout-end-actions-header .cyber-card-svg {
+  width: 18px !important;
+  height: 18px !important;
+  color: #34d399 !important;
+  flex-shrink: 0 !important;
+}
+
+.workout-end-actions-header .cyber-tag-pill.status-sync {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: #34d399 !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+  border: 1px solid rgba(52, 211, 153, 0.34) !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+}
+
+.cyber-action-matrix {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.workout-end-actions-card .action-btn.btn-save.cyber-btn-primary {
+  width: 100% !important;
+  min-height: 52px !important;
+  padding: 13px 18px !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  border: none !important;
+  background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%) !important;
+  color: #03151e !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.15 !important;
+  text-transform: none !important;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28) !important;
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+
+.workout-end-actions-card .action-btn.btn-save.cyber-btn-primary:active {
+  transform: scale(0.985) !important;
+  filter: brightness(0.95) !important;
+}
+
+.workout-end-actions-card .action-btn.btn-save.cyber-btn-primary .cyber-btn-svg {
+  width: 19px !important;
+  height: 19px !important;
+  flex-shrink: 0 !important;
+  stroke: #03151e !important;
+}
+
+.workout-end-actions-card .cyber-secondary-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+}
+
+.workout-end-actions-card .action-btn.btn-reset.cyber-btn-ghost,
+.workout-end-actions-card .action-btn.btn-copy.cyber-btn-cyan-outline {
+  min-height: 44px !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  transition: transform 0.14s ease, background 0.14s ease !important;
+}
+
+.workout-end-actions-card .action-btn.btn-reset.cyber-btn-ghost {
+  background: rgba(148, 163, 184, 0.08) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  color: #e2e8f0 !important;
+}
+
+.workout-end-actions-card .action-btn.btn-copy.cyber-btn-cyan-outline {
+  background: rgba(14, 165, 233, 0.09) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  color: #7dd3fc !important;
+}
+
+.workout-end-actions-card .cyber-secondary-row .cyber-btn-svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+.workout-end-actions-card .cyber-secondary-row .action-btn:active {
+  transform: scale(0.98) !important;
+}
+
+
+/* =========================================================
+   v5.2.0 — POLIMENTO GERAL CYBERHUD + GLASSMORPHISM iOS
+   ========================================================= */
+
+/* 1. Micro-animação suave ao trocar de aba */
+@keyframes cyberTabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-screen.active {
+  animation: cyberTabFadeIn 0.22s ease-out !important;
+}
+
+/* 2. Tipografia numérica tabular e contraste nos treinos A-E */
+.workout-container input[type="number"],
+.workout-container input[type="text"],
+.dash-stat-value,
+.diet-macro-val,
+#timerDisplay {
+  font-variant-numeric: tabular-nums !important;
+}
+
+.workout-container .ex-note,
+.workout-container .exercise-note {
+  color: #cbd5e1 !important;
+  line-height: 1.42 !important;
+  background: rgba(14, 165, 233, 0.08) !important;
+  border-left: 3px solid rgba(56, 189, 248, 0.55) !important;
+  padding: 8px 10px !important;
+  border-radius: 0 8px 8px 0 !important;
+}
+
+/* 3. Barra do Cronômetro Flutuante — Vidro Fosco (Glassmorphism) */
+.floating-dock {
+  background: transparent !important;
+  border: none !important;
+  pointer-events: none !important;
+}
+
+.floating-dock .dock-inner {
+  pointer-events: auto !important;
+}
+
+.mini-timer-bar {
+  background: rgba(8, 15, 26, 0.78) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.26) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  padding: 8px 11px !important;
+}
+
+#timerDisplay {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Teko", monospace !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+}
+
+#timerDisplay.running {
+  color: #34d399 !important;
+  text-shadow: 0 0 14px rgba(52, 211, 153, 0.55) !important;
+}
+
+.timer-pill {
+  border-radius: 10px !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  font-weight: 700 !important;
+  transition: transform 0.12s ease, background 0.15s ease !important;
+}
+
+.timer-pill:active {
+  transform: scale(0.95) !important;
+}
+
+/* Barra do timer acompanha o Modo Dojang na aba TKD */
+body.tkd-theme-active .mini-timer-bar {
+  background: rgba(12, 10, 22, 0.84) !important;
+  border-color: rgba(255, 216, 102, 0.38) !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(205, 46, 58, 0.16) !important;
+}
+
+body.tkd-theme-active .timer-pill:not(.stop) {
+  border-color: rgba(255, 216, 102, 0.28) !important;
+  color: #ffe9a8 !important;
+}
+
+/* 4. Aba Dieta — cards de macros com visual de painel moderno */
+#dietScreen .diet-macros-grid {
+  gap: 10px !important;
+}
+
+#dietScreen .diet-macro-box {
+  background: linear-gradient(155deg, rgba(15, 26, 40, 0.92), rgba(7, 13, 22, 0.96)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.2) !important;
+  border-top: 2px solid #0ea5e9 !important;
+  border-radius: 14px !important;
+  padding: 12px 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+#dietScreen .diet-macro-box:nth-child(2) {
+  border-top-color: #10b981 !important;
+}
+
+#dietScreen .diet-macro-box:nth-child(3) {
+  border-top-color: #f59e0b !important;
+}
+
+#dietScreen .diet-macro-box:nth-child(4) {
+  border-top-color: #a855f7 !important;
+}
+
+/* 5. Hierarquia visual e padronização de bordas nos cards gerais */
+.dash-section-card {
+  border-radius: 18px !important;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+#cloudLoggedInActions .btn-backup,
+.btn-logout {
+  border-radius: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+}
+
+
+/* =========================================================
+   v5.2.1 — CORREÇÃO DO CRONÔMETRO ATRÁS DA BARRA INFERIOR
+   ========================================================= */
+.floating-dock {
+  bottom: calc(68px + var(--safe-bottom, 0px)) !important;
+  z-index: 950 !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  background: transparent !important;
+  border: none !important;
+  pointer-events: none !important;
+}
+
+.floating-dock .dock-inner {
+  max-width: 520px !important;
+  margin: 0 auto !important;
+  pointer-events: auto !important;
+}
+
+.workout-container {
+  padding-bottom: calc(165px + var(--safe-bottom, 0px)) !important;
+}
+
+
+/* =========================================================
+   v5.3.0 — CARDS TELEMETRIA EVOLUÇÃO (CYBERHUD SEM EMOJIS)
+   ========================================================= */
+#dashStatsGrid.dash-stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  margin-bottom: 14px !important;
+}
+
+#dashStatsGrid .dash-hud-card {
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  padding: 11px 11px 12px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(155deg, rgba(12, 22, 34, 0.94) 0%, rgba(6, 11, 19, 0.98) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  min-width: 0 !important;
+  transition: transform 0.14s ease, border-color 0.2s ease !important;
+}
+
+#dashStatsGrid .dash-hud-card::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, var(--hud-accent, #00e5ff), transparent) !important;
+  opacity: 0.9 !important;
+}
+
+#dashStatsGrid .dash-hud-card::after {
+  content: "" !important;
+  position: absolute !important;
+  right: -18px !important;
+  bottom: -18px !important;
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, var(--hud-glow, rgba(0, 229, 255, 0.18)) 0%, transparent 70%) !important;
+  pointer-events: none !important;
+}
+
+#dashStatsGrid .dash-hud-card.hud-cyan {
+  --hud-accent: #00e5ff;
+  --hud-glow: rgba(0, 229, 255, 0.22);
+  border-color: rgba(0, 229, 255, 0.26) !important;
+}
+
+#dashStatsGrid .dash-hud-card.hud-amber {
+  --hud-accent: #fbbf24;
+  --hud-glow: rgba(251, 191, 36, 0.22);
+  border-color: rgba(251, 191, 36, 0.26) !important;
+}
+
+#dashStatsGrid .dash-hud-card.hud-emerald {
+  --hud-accent: #34d399;
+  --hud-glow: rgba(52, 211, 153, 0.22);
+  border-color: rgba(52, 211, 153, 0.26) !important;
+}
+
+#dashStatsGrid .dash-hud-card[role="button"]:active {
+  transform: scale(0.97) !important;
+}
+
+#dashStatsGrid .dash-hud-top {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 6px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+#dashStatsGrid .dash-hud-code {
+  font-family: ui-monospace, "SF Mono", "Menlo", monospace !important;
+  font-size: 8px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--hud-accent, #00e5ff) !important;
+  opacity: 0.9 !important;
+  white-space: nowrap !important;
+}
+
+#dashStatsGrid .dash-hud-icon {
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--hud-accent, #00e5ff) !important;
+  filter: drop-shadow(0 0 6px var(--hud-glow, rgba(0, 229, 255, 0.45))) !important;
+  flex-shrink: 0 !important;
+}
+
+#dashStatsGrid .dash-stat-label {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #94a3b8 !important;
+  margin-bottom: 2px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+#dashStatsGrid .dash-hud-value-row {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+#dashStatsGrid .dash-stat-value,
+#dashStatsGrid .dash-stat-value.streak-accent {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Teko", system-ui, sans-serif !important;
+  font-size: 27px !important;
+  font-weight: 800 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.02em !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #f8fafc !important;
+  text-shadow: 0 0 14px var(--hud-glow, rgba(0, 229, 255, 0.4)) !important;
+}
+
+#dashStatsGrid .dash-hud-card.hud-cyan .dash-stat-value {
+  color: #7df9ff !important;
+}
+
+#dashStatsGrid .dash-hud-card.hud-amber .dash-stat-value {
+  color: #fcd34d !important;
+}
+
+#dashStatsGrid .dash-hud-card.hud-emerald .dash-stat-value {
+  color: #6ee7b7 !important;
+}
+
+#dashStatsGrid .dash-hud-unit {
+  font-family: ui-monospace, "SF Mono", "Menlo", monospace !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: rgba(203, 213, 225, 0.65) !important;
+  text-transform: uppercase !important;
+}
+
+
+/* =========================================================
+   v5.3.1 — CARDS DE EXERCÍCIO COMPACTOS & TECNOLÓGICOS (HUD)
+   ========================================================= */
+.exercise-card {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 12px 12px 10px !important;
+  margin-bottom: 12px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(160deg, rgba(10, 18, 30, 0.94) 0%, rgba(5, 10, 18, 0.98) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.2) !important;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.exercise-card::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.72), transparent) !important;
+}
+
+.exercise-header {
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+}
+
+.exercise-title {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+  color: #f8fafc !important;
+}
+
+.ex-header-actions,
+.exercise-actions {
+  gap: 5px !important;
+}
+
+.btn-plates,
+.btn-img-toggle,
+.btn-hist {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 5px 8px !important;
+  border-radius: 8px !important;
+  font-family: ui-monospace, "SF Mono", "Menlo", monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+.ex-btn-svg {
+  width: 12px !important;
+  height: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.btn-plates {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border: 1px solid rgba(251, 191, 36, 0.42) !important;
+  color: #fcd34d !important;
+}
+
+.btn-img-toggle {
+  background: rgba(56, 189, 248, 0.12) !important;
+  border: 1px solid rgba(56, 189, 248, 0.42) !important;
+  color: #7dd3fc !important;
+}
+
+.btn-hist {
+  background: rgba(148, 163, 184, 0.09) !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  color: #cbd5e1 !important;
+}
+
+.pr-badge {
+  font-family: ui-monospace, "SF Mono", "Menlo", monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+}
+
+.sets-header {
+  padding: 2px 6px 4px !important;
+  font-family: ui-monospace, "SF Mono", "Menlo", monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #64748b !important;
+}
+
+.sets-list {
+  gap: 5px !important;
+}
+
+.set-row {
+  padding: 5px 6px !important;
+  min-height: 40px !important;
+  border-radius: 10px !important;
+  background: rgba(15, 23, 38, 0.62) !important;
+  border: 1px solid rgba(148, 163, 184, 0.12) !important;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.set-row.completed {
+  background: rgba(16, 185, 129, 0.11) !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.16) !important;
+}
+
+.set-label {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 6px !important;
+  font-family: ui-monospace, "SF Mono", "Menlo", monospace !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+.control-group {
+  height: 30px !important;
+  border-radius: 8px !important;
+  background: rgba(4, 9, 17, 0.85) !important;
+  border: 1px solid rgba(56, 189, 248, 0.18) !important;
+}
+
+.btn-adjust {
+  width: 26px !important;
+  height: 28px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: #38bdf8 !important;
+}
+
+.val-input {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #f8fafc !important;
+}
+
+.check-btn,
+.check-box {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+}
+
+.btn-add-set {
+  margin-top: 7px !important;
+  padding: 5px 10px !important;
+  border-radius: 8px !important;
+  font-family: ui-monospace, "SF Mono", "Menlo", monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+}
+
+
+/* =========================================================
+   v5.3.2 — FUNDO TECNOLÓGICO & EFEITOS DE TOQUE / CONCLUSÃO
+   ========================================================= */
+
+/* Fundo mais tecnológico nos cards de exercício (grade sutil + profundidade) */
+.exercise-card {
+  background:
+    radial-gradient(ellipse 80% 50% at 95% 0%, rgba(0, 229, 255, 0.09) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 5% 100%, rgba(16, 185, 129, 0.06) 0%, transparent 55%),
+    linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+    linear-gradient(160deg, rgba(10, 18, 30, 0.96) 0%, rgba(4, 9, 16, 0.99) 100%) !important;
+  background-size: auto, auto, 22px 22px, 22px 22px, auto !important;
+}
+
+/* Efeito de toque/foco quando clica nos controles (-, +, input, OK) */
+.set-row {
+  position: relative !important;
+  overflow: hidden !important;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.14s ease !important;
+}
+
+.set-row:focus-within {
+  border-color: rgba(0, 229, 255, 0.52) !important;
+  background: rgba(12, 26, 44, 0.88) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 229, 255, 0.18),
+    0 4px 14px rgba(0, 229, 255, 0.12) !important;
+}
+
+.btn-adjust {
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.1s ease, background 0.14s ease, color 0.14s ease !important;
+}
+
+.btn-adjust:active {
+  transform: scale(0.86) !important;
+  background: rgba(0, 229, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+
+.control-group:focus-within {
+  border-color: rgba(0, 229, 255, 0.55) !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.22) !important;
+}
+
+.check-btn:active,
+.check-box:active {
+  transform: scale(0.88) !important;
+}
+
+/* Animação CyberHUD ao concluir a série (flash + varredura luminosa) */
+@keyframes setCompletedPop {
+  0% {
+    transform: scale(0.985);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  55% {
+    transform: scale(1.012);
+    box-shadow: 0 0 22px 2px rgba(16, 185, 129, 0.28);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.14);
+  }
+}
+
+@keyframes setSweepLight {
+  0% {
+    transform: translateX(-110%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.set-row.completed {
+  background:
+    linear-gradient(90deg, rgba(16, 185, 129, 0.2) 0%, rgba(10, 26, 26, 0.94) 55%, rgba(6, 18, 22, 0.96) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.62) !important;
+  border-left: 3px solid #10b981 !important;
+  animation: setCompletedPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.set-row.completed::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 45% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.26), transparent) !important;
+  pointer-events: none !important;
+  animation: setSweepLight 0.65s ease-out forwards !important;
+}
+
+.set-row.completed .set-label {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.45) !important;
+}
+
+.set-row.completed .control-group {
+  border-color: rgba(52, 211, 153, 0.3) !important;
+  background: rgba(4, 14, 14, 0.78) !important;
+}
+
+.set-row.completed .btn-adjust {
+  color: #34d399 !important;
+}
+
+.set-row.completed .val-input {
+  color: #ecfdf5 !important;
+}
+
+/* Botão OK com acabamento mais limpo e glow controlado */
+.set-row.completed .check-btn,
+.set-row.completed .check-box {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border-color: #6ee7b7 !important;
+  color: #022c22 !important;
+  box-shadow:
+    0 0 14px rgba(16, 185, 129, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+
+/* =========================================================
+   v5.3.3 — CARD DE EXERCÍCIO FECHANDO EM VERDE AO COMPLETAR
+   ========================================================= */
+.exercise-card {
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease !important;
+}
+
+.exercise-card.all-sets-done {
+  border-color: rgba(16, 185, 129, 0.85) !important;
+  box-shadow:
+    0 0 0 1px rgba(52, 211, 153, 0.35),
+    0 0 24px rgba(16, 185, 129, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.48) !important;
+}
+
+.exercise-card.all-sets-done::before {
+  height: 3px !important;
+  background: linear-gradient(90deg, #059669, #34d399, #6ee7b7, #34d399, #059669) !important;
+}
+
+.exercise-card.all-sets-done::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.55) !important;
+  pointer-events: none !important;
+  animation: cardGreenSeal 0.42s ease-out forwards !important;
+}
+
+@keyframes cardGreenSeal {
+  0% {
+    opacity: 0;
+    transform: scale(1.015);
+    border-color: rgba(110, 231, 183, 0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    border-color: rgba(52, 211, 153, 0.55);
+  }
+}
+
+.exercise-card.all-sets-done .exercise-title {
+  color: #a7f3d0 !important;
+}
+
+
+/* =========================================================
+   v5.3.4 — REDESIGN CYBERHUD METÁLICO & CANTOS HUD NOS CARDS
+   ========================================================= */
+.exercise-card {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 14px 13px 11px !important;
+  margin-bottom: 13px !important;
+  border-radius: 14px !important;
+  /* Fundo grafite/azul-aço translúcido com brilho metálico sutil (sem preto chapado) */
+  background:
+    radial-gradient(ellipse 90% 55% at 0% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 75% 50% at 100% 100%, rgba(56, 189, 248, 0.10) 0%, transparent 55%),
+    linear-gradient(145deg, rgba(16, 28, 46, 0.88) 0%, rgba(10, 18, 32, 0.92) 55%, rgba(13, 24, 40, 0.90) 100%) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.30) !important;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(186, 230, 253, 0.16),
+    inset 0 -1px 0 rgba(14, 165, 233, 0.12) !important;
+}
+
+/* Cantos HUD luminosos (efeito mira/painel sci-fi) nos 4 cantos do card */
+.exercise-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  height: auto !important;
+  border-radius: 14px !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(to right, #38bdf8 2px, transparent 2px) 0 0,
+    linear-gradient(to bottom, #38bdf8 2px, transparent 2px) 0 0,
+    linear-gradient(to left, #38bdf8 2px, transparent 2px) 100% 0,
+    linear-gradient(to bottom, #38bdf8 2px, transparent 2px) 100% 0,
+    linear-gradient(to right, #38bdf8 2px, transparent 2px) 0 100%,
+    linear-gradient(to top, #38bdf8 2px, transparent 2px) 0 100%,
+    linear-gradient(to left, #38bdf8 2px, transparent 2px) 100% 100%,
+    linear-gradient(to top, #38bdf8 2px, transparent 2px) 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-size: 14px 14px !important;
+  opacity: 0.78 !important;
+  z-index: 2 !important;
+}
+
+.exercise-card > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Linhas de série com contraste limpo e visual de módulo HUD */
+.set-row {
+  background: linear-gradient(90deg, rgba(22, 38, 60, 0.72) 0%, rgba(14, 24, 40, 0.78) 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.16) !important;
+  border-left: 2px solid rgba(56, 189, 248, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+.set-row .control-group {
+  background: rgba(9, 17, 29, 0.78) !important;
+  border: 1px solid rgba(56, 189, 248, 0.24) !important;
+}
+
+/* Estado 100% concluído: fecha os 4 cantos e a borda inteira em Verde Esmeralda Neon */
+.exercise-card.all-sets-done {
+  background:
+    radial-gradient(ellipse 90% 55% at 0% 0%, rgba(16, 185, 129, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 75% 50% at 100% 100%, rgba(52, 211, 153, 0.12) 0%, transparent 55%),
+    linear-gradient(145deg, rgba(12, 34, 34, 0.90) 0%, rgba(8, 22, 26, 0.94) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.85) !important;
+  box-shadow:
+    0 0 0 1px rgba(52, 211, 153, 0.35),
+    0 0 26px rgba(16, 185, 129, 0.24),
+    0 12px 28px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(167, 243, 208, 0.22) !important;
+}
+
+.exercise-card.all-sets-done::before {
+  background:
+    linear-gradient(to right, #34d399 2.5px, transparent 2.5px) 0 0,
+    linear-gradient(to bottom, #34d399 2.5px, transparent 2.5px) 0 0,
+    linear-gradient(to left, #34d399 2.5px, transparent 2.5px) 100% 0,
+    linear-gradient(to bottom, #34d399 2.5px, transparent 2.5px) 100% 0,
+    linear-gradient(to right, #34d399 2.5px, transparent 2.5px) 0 100%,
+    linear-gradient(to top, #34d399 2.5px, transparent 2.5px) 0 100%,
+    linear-gradient(to left, #34d399 2.5px, transparent 2.5px) 100% 100%,
+    linear-gradient(to top, #34d399 2.5px, transparent 2.5px) 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-size: 18px 18px !important;
+  opacity: 1 !important;
+}
+
+
+/* =========================================================
+   v5.3.5 — CYBERHUD VIVO: GLASSMORPHISM + ANIMAÇÕES DINÂMICAS
+   ========================================================= */
+
+@keyframes hudBorderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes hudScanline {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes hudDonePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(52, 211, 153, 0.45),
+      0 0 22px rgba(16, 185, 129, 0.28),
+      0 12px 28px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(167, 243, 208, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px rgba(110, 231, 183, 0.78),
+      0 0 36px rgba(16, 185, 129, 0.48),
+      0 12px 28px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(209, 250, 229, 0.42);
+  }
+}
+
+/* Card mais claro, translúcido e com profundidade azul-ciano real */
+.exercise-card {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 14px 13px 11px !important;
+  margin-bottom: 14px !important;
+  border-radius: 16px !important;
+  background:
+    radial-gradient(ellipse 95% 60% at 10% 0%, rgba(14, 165, 233, 0.26) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 55% at 95% 100%, rgba(99, 102, 241, 0.18) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(22, 40, 68, 0.82) 0%, rgba(14, 28, 52, 0.86) 50%, rgba(19, 36, 64, 0.84) 100%) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.42) !important;
+  box-shadow:
+    0 14px 32px rgba(2, 12, 28, 0.46),
+    inset 0 1px 0 rgba(224, 242, 254, 0.24),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.16) !important;
+}
+
+/* Feixe de energia percorrendo o topo do card em movimento contínuo */
+.exercise-card::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 45% !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, #38bdf8, #a5f3fc, transparent) !important;
+  filter: drop-shadow(0 0 6px #38bdf8) !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+  animation: hudScanline 4.2s ease-in-out infinite !important;
+}
+
+/* Linhas de série com efeito de vidro azulado vivo */
+.set-row {
+  background: linear-gradient(90deg, rgba(30, 54, 88, 0.68) 0%, rgba(18, 34, 60, 0.72) 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.22) !important;
+  border-left: 3px solid #38bdf8 !important;
+  border-radius: 11px !important;
+  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.set-row:hover,
+.set-row:focus-within {
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.22) 0%, rgba(22, 42, 74, 0.86) 100%) !important;
+  border-color: rgba(125, 211, 252, 0.65) !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.2) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Controles - / + e inputs mais nítidos */
+.set-row .control-group {
+  background: rgba(10, 20, 38, 0.76) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+}
+
+.btn-adjust:active {
+  transform: scale(0.84) !important;
+  background: rgba(56, 189, 248, 0.34) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5) !important;
+}
+
+/* Série concluída mais viva */
+.set-row.completed {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.28) 0%, rgba(12, 42, 42, 0.82) 60%, rgba(10, 32, 38, 0.86) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.72) !important;
+  border-left: 3px solid #34d399 !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.22) !important;
+}
+
+/* Card 100% concluído: borda verde esmeralda pulsante + feixe verde animado */
+.exercise-card.all-sets-done {
+  background:
+    radial-gradient(ellipse 95% 60% at 10% 0%, rgba(16, 185, 129, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 55% at 95% 100%, rgba(52, 211, 153, 0.18) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(12, 46, 44, 0.88) 0%, rgba(8, 30, 34, 0.92) 100%) !important;
+  border: 1.5px solid #34d399 !important;
+  animation: hudDonePulse 2.6s ease-in-out infinite !important;
+}
+
+.exercise-card.all-sets-done::after {
+  background: linear-gradient(90deg, transparent, #34d399, #a7f3d0, transparent) !important;
+  filter: drop-shadow(0 0 8px #34d399) !important;
+  animation: hudScanline 2.8s ease-in-out infinite !important;
+}
+
+
+/* =========================================================
+   v5.3.6 — CHECK-IN MANUAL CYBERHUD + GAVETA DE ATIVIDADES
+   ========================================================= */
+.manual-checkin-hud-card {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 16px 15px 15px !important;
+  border-radius: 16px !important;
+  background:
+    radial-gradient(ellipse 90% 55% at 5% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 55%),
+    linear-gradient(155deg, rgba(16, 28, 48, 0.90) 0%, rgba(9, 17, 30, 0.95) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(224, 242, 254, 0.14) !important;
+}
+
+.mc-hud-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 14px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+
+.mc-hud-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  color: #f1f5f9 !important;
+}
+
+.mc-hud-icon {
+  width: 17px !important;
+  height: 17px !important;
+  color: #38bdf8 !important;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45)) !important;
+  flex-shrink: 0 !important;
+}
+
+.mc-hud-badge {
+  font-family: ui-monospace, "SF Mono", "Menlo", monospace !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #7dd3fc !important;
+  background: rgba(14, 165, 233, 0.12) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  padding: 4px 8px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+}
+
+.mc-hud-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 11px !important;
+  margin-bottom: 12px !important;
+}
+
+.mc-field label {
+  font-family: ui-monospace, "SF Mono", "Menlo", monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  color: #94a3b8 !important;
+  margin-bottom: 5px !important;
+  display: block !important;
+}
+
+.mc-select-wrap {
+  position: relative !important;
+  width: 100% !important;
+}
+
+.mc-hud-select,
+.mc-hud-input {
+  width: 100% !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  background: rgba(6, 13, 24, 0.85) !important;
+  border: 1px solid rgba(56, 189, 248, 0.24) !important;
+  color: #f8fafc !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  outline: none !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  box-sizing: border-box !important;
+}
+
+.mc-hud-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  padding-right: 34px !important;
+  cursor: pointer !important;
+}
+
+.mc-select-chevron {
+  position: absolute !important;
+  right: 11px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: #38bdf8 !important;
+  pointer-events: none !important;
+}
+
+.mc-hud-select:focus,
+.mc-hud-input:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18) !important;
+}
+
+.mc-hud-input::placeholder {
+  color: rgba(148, 163, 184, 0.58) !important;
+  font-weight: 500 !important;
+}
+
+.mc-photo-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  border-radius: 11px !important;
+  background: rgba(14, 165, 233, 0.08) !important;
+  border: 1px dashed rgba(56, 189, 248, 0.38) !important;
+  color: #bae6fd !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+}
+
+.mc-btn-svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: #38bdf8 !important;
+  flex-shrink: 0 !important;
+}
+
+.manual-checkin-hud-card .btn-backup.export {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  border-radius: 12px !important;
+  min-height: 48px !important;
+}
