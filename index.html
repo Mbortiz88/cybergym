@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>Matheus Ortiz Fitness • CyberHUD v5.1.0</title>
+    <title>Matheus Ortiz Fitness • CyberHUD v5.3.6</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="icon-512.jpg" />
     <meta name="theme-color" content="#04070d" />
@@ -26,7 +26,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="tkd.css" />
-    <link rel="stylesheet" href="iphone-polish.css?v=5.1.0" />
+    <link rel="stylesheet" href="iphone-polish.css?v=5.3.6" />
   </head>
   <body>
     <div class="scanline"></div>
@@ -41,7 +41,7 @@
         </svg>
         <h1>Matheus Ortiz <span>Fitness</span></h1>
       </div>
-      <div class="subtitle">CyberHUD v5.1.0 • ABCDE // Cloud Sync</div>
+      <div class="subtitle">CyberHUD v5.3.6 • ABCDE // Cloud Sync</div>
     </header>
 
     <div id="homeScreen" class="app-screen active">
@@ -615,63 +615,56 @@
         <div class="annual-seasons-wrap" id="annualSeasonsBox"></div>
       </div>
 
-      <div class="dash-section-card">
-        <div class="dash-section-title">
-          ⚡ CHECK-IN MANUAL (OUTRAS ATIVIDADES)
-        </div>
-        <div class="quick-sports-row">
-          <button
-            type="button"
-            class="quick-sport-chip"
-            onclick="applyQuickSport('Taekwondo', '🥋')"
-          >
-            🥋 Taekwondo
-          </button>
-          <button
-            type="button"
-            class="quick-sport-chip"
-            onclick="applyQuickSport('Corrida', '🏃‍♂️')"
-          >
-            🏃‍♂️ Corrida
-          </button>
-          <button
-            type="button"
-            class="quick-sport-chip"
-            onclick="applyQuickSport('Muay Thai', '🥊')"
-          >
-            🥊 Muay Thai
-          </button>
-          <button
-            type="button"
-            class="quick-sport-chip"
-            onclick="applyQuickSport('Bike', '🚴')"
-          >
-            🚴 Bike
-          </button>
+      <div class="dash-section-card manual-checkin-hud-card" id="manualCheckinCard">
+        <div class="mc-hud-header">
+          <span class="mc-hud-title">
+            <svg class="mc-hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 11.5 14 10.5 22 21 10 12.5 10 13 2"/>
+            </svg>
+            Check-in Manual
+          </span>
+          <span class="mc-hud-badge">OUTRAS ATIVIDADES</span>
         </div>
 
-        <div class="manual-checkin-grid">
-          <div class="measure-field">
-            <label>Atividade / Modalidade</label>
-            <input type="text" id="mcActivity" placeholder="Ex: 🥋 Taekwondo" />
+        <div class="manual-checkin-grid mc-hud-grid">
+          <div class="measure-field mc-field">
+            <label for="mcActivity">Atividade / Modalidade</label>
+            <div class="mc-select-wrap">
+              <select id="mcActivity" class="mc-hud-select" onchange="onManualActivityChange(this.value)">
+                <option value="Taekwondo">Taekwondo</option>
+                <option value="Corrida">Corrida</option>
+                <option value="Caminhada">Caminhada</option>
+                <option value="Futebol">Futebol</option>
+                <option value="Bike">Bike</option>
+                <option value="Beach Tênis">Beach Tênis</option>
+                <option value="Vôlei">Vôlei</option>
+              </select>
+              <svg class="mc-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
           </div>
-          <div class="measure-field">
-            <label>Data</label>
-            <input type="date" id="mcDate" />
+          <div class="measure-field mc-field">
+            <label for="mcDate">Data</label>
+            <input type="date" id="mcDate" class="mc-hud-input" />
           </div>
-          <div class="measure-field">
-            <label>Duração (min)</label>
-            <input type="number" id="mcDuration" placeholder="60" />
+          <div class="measure-field mc-field">
+            <label for="mcDuration">Duração (min)</label>
+            <input type="number" id="mcDuration" class="mc-hud-input" placeholder="60" inputmode="numeric" />
           </div>
-          <div class="measure-field">
-            <label>Observação</label>
-            <input type="text" id="mcNote" placeholder="Ex: Treino de chutes" />
+          <div class="measure-field mc-field">
+            <label for="mcNote">Observação</label>
+            <input type="text" id="mcNote" class="mc-hud-input" placeholder="Ex: Treino de chutes" />
           </div>
         </div>
 
-        <div class="photo-attach-box">
-          <label class="photo-attach-btn" for="manualPhotoInput">
-            📷 TIRAR OU ESCOLHER FOTO DO CHECK-IN
+        <div class="photo-attach-box mc-photo-box">
+          <label class="photo-attach-btn mc-photo-btn" for="manualPhotoInput">
+            <svg class="mc-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            Anexar foto do check-in
           </label>
           <div class="photo-preview-wrap" id="manualPhotoPreviewWrap">
             <img id="manualPhotoPreviewImg" src="" alt="Prévia da foto" />
@@ -995,7 +988,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-    <script src="script.js?v=5.1.0"></script>
+    <script src="script.js?v=5.3.6"></script>
     <script src="tkd.js"></script>
 
     <input
