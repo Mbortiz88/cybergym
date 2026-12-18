@@ -115,6 +115,16 @@ const workoutData = {
         ],
       },
       {
+        name: "Face Pull na Polia (Corda)",
+        img: "img/face-pull.png",
+        note: "Foco miolo das costas (romboides e trapézio médio/inferior): puxe a corda em direção à testa/olhos afastando os cotovelos e segure 1-2s juntando as escápulas.",
+        sets: [
+          { kg: 15, reps: 15 },
+          { kg: 15, reps: 15 },
+          { kg: 20, reps: 12 },
+        ],
+      },
+      {
         name: "Bíceps Bayesian (Polia)",
         img: "img/biceps-bayesian.png",
         sets: [
@@ -370,6 +380,16 @@ const workoutData = {
           { kg: 45, reps: 12 },
           { kg: 50, reps: 10 },
           { kg: 50, reps: 10 },
+        ],
+      },
+      {
+        name: "Remada Aberta na Polia / Máquina (Escapular)",
+        img: "img/remada-aberta.png",
+        note: "Foco miolo das costas (romboides e trapézio médio): use pegada aberta com cotovelos afastados, esprema as escápulas no final e segure 1-2s.",
+        sets: [
+          { kg: 35, reps: 12 },
+          { kg: 40, reps: 12 },
+          { kg: 40, reps: 10 },
         ],
       },
       {
