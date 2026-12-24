@@ -1,10 +1,10 @@
-const CACHE_NAME = "cybergym-hud-v5.3.7";
+const CACHE_NAME = "cybergym-hud-v5.4.1";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./style.css",
-  "./iphone-polish.css?v=5.3.7",
-  "./script.js?v=5.3.7",
+  "./iphone-polish.css?v=5.4.1",
+  "./script.js?v=5.4.1",
   "./tkd.css",
   "./tkd.js",
   "./tkd-banner.jpg",
