@@ -44,7 +44,7 @@ const workoutData = {
         ],
       },
       {
-        name: "Tríceps Francês Unilateral Polia",
+        name: "Tríceps Francês Unilateral",
         img: "img/triceps-frances-unilateral.png",
         sets: [
           { kg: 15, reps: 10 },
@@ -53,7 +53,7 @@ const workoutData = {
         ],
       },
       {
-        name: "Tríceps Polia (Barra V)",
+        name: "Tríceps Polia Barra V",
         img: "img/triceps-barra-v.png",
         sets: [
           { kg: 60, reps: 12 },
@@ -62,7 +62,17 @@ const workoutData = {
         ],
       },
       {
-        name: "Abd. Supra na Polia (Crunch Corda)",
+        name: "Pallof Press",
+        img: "img/pallof-press.png",
+        note: "Core anti-rotação: empurre o cabo à frente sem girar o tronco e segure 2s estendido.",
+        sets: [
+          { kg: 10, reps: 12 },
+          { kg: 12, reps: 12 },
+          { kg: 12, reps: 12 },
+        ],
+      },
+      {
+        name: "Crunch na Polia",
         img: "img/abd-supra-polia.png",
         sets: [
           { kg: 25, reps: 12 },
@@ -74,7 +84,7 @@ const workoutData = {
   },
   TREINO_B: {
     dayName: "Treino B",
-    region: "PULL (COSTAS, POST. OMBRO, BÍCEPS E CORE)",
+    region: "PULL (COSTAS, MIOLO ESCAPULAR, BÍCEPS E CORE)",
     cardio: { type: "Escada", time: 15, kcal: 130 },
     exercises: [
       {
@@ -88,17 +98,18 @@ const workoutData = {
         ],
       },
       {
-        name: "Remada Baixa",
+        name: "Remada na Máquina Articulada",
         img: "img/remada-baixa.png",
         sets: [
-          { kg: 60, reps: 10 },
-          { kg: 65, reps: 8 },
-          { kg: 70, reps: 8 },
+          { kg: 40, reps: 10 },
+          { kg: 45, reps: 8 },
+          { kg: 50, reps: 8 },
         ],
       },
       {
-        name: "Pulldown Corda",
-        img: "img/pulldown-corda.png",
+        name: "Remada Aberta Escapular",
+        img: "img/remada-aberta.png",
+        note: "Foco miolo das costas (romboides e trapézio médio): use pegada aberta, esprema as escápulas no final e segure 1-2s.",
         sets: [
           { kg: 35, reps: 12 },
           { kg: 40, reps: 12 },
@@ -106,18 +117,9 @@ const workoutData = {
         ],
       },
       {
-        name: "Crucifixo Inverso",
-        img: "img/crucifixo-inverso.png",
-        sets: [
-          { kg: 10, reps: 15 },
-          { kg: 12, reps: 12 },
-          { kg: 12, reps: 12 },
-        ],
-      },
-      {
-        name: "Face Pull na Polia (Corda)",
+        name: "Face Pull + Rotação Externa",
         img: "img/face-pull.png",
-        note: "Foco miolo das costas (romboides e trapézio médio/inferior): puxe a corda em direção à testa/olhos afastando os cotovelos e segure 1-2s juntando as escápulas.",
+        note: "Puxe a corda em direção à testa afastando os cotovelos e faça rotação externa no final, segurando 1-2s.",
         sets: [
           { kg: 15, reps: 15 },
           { kg: 15, reps: 15 },
@@ -125,12 +127,21 @@ const workoutData = {
         ],
       },
       {
-        name: "Bíceps Bayesian (Polia)",
+        name: "Bíceps Bayesian",
         img: "img/biceps-bayesian.png",
         sets: [
           { kg: 15, reps: 10 },
           { kg: 15, reps: 10 },
           { kg: 15, reps: 8 },
+        ],
+      },
+      {
+        name: "Rosca Scott",
+        img: "img/rosca-scott.png",
+        sets: [
+          { kg: 12, reps: 12 },
+          { kg: 14, reps: 10 },
+          { kg: 14, reps: 10 },
         ],
       },
       {
@@ -143,7 +154,7 @@ const workoutData = {
         ],
       },
       {
-        name: "Elevação de Pernas Suspenso (Barra/Paralela)",
+        name: "Elevação de Pernas Suspenso",
         img: "img/elevacao-pernas-suspenso.png",
         sets: [
           { kg: 0, reps: 15 },
@@ -155,7 +166,79 @@ const workoutData = {
   },
   TREINO_C: {
     dayName: "Treino C",
-    region: "LEGS COMPLETO (QUADRÍCEPS, POSTERIOR E PANT.)",
+    region: "UPPER HÍBRIDO (OMBROS, COSTAS, PEITO E BRAÇOS)",
+    cardio: { type: "Escada", time: 15, kcal: 130 },
+    exercises: [
+      {
+        name: "Desenvolvimento Sentado Halter",
+        img: "img/desenvolvimento-halteres.png",
+        sets: [
+          { kg: 18, reps: 10 },
+          { kg: 20, reps: 8 },
+          { kg: 20, reps: 8 },
+          { kg: 20, reps: 8 },
+        ],
+      },
+      {
+        name: "Puxada Supinada",
+        img: "img/puxada-supinada.png",
+        sets: [
+          { kg: 45, reps: 12 },
+          { kg: 50, reps: 10 },
+          { kg: 50, reps: 10 },
+        ],
+      },
+      {
+        name: "Crossover Polia Alta",
+        img: "img/crossover-polia-alta.png",
+        sets: [
+          { kg: 20, reps: 12 },
+          { kg: 25, reps: 10 },
+          { kg: 25, reps: 10 },
+        ],
+      },
+      {
+        name: "Serrote com Apoio",
+        img: "img/remada-serrote.png",
+        sets: [
+          { kg: 22, reps: 10 },
+          { kg: 24, reps: 10 },
+          { kg: 26, reps: 8 },
+        ],
+      },
+      {
+        name: "Y Inclinado + Rotação Externa",
+        img: "img/y-inclinado.png",
+        note: "Foco trapézio inferior e manguito: suba os braços em Y no banco inclinado com carga leve e controle total.",
+        sets: [
+          { kg: 4, reps: 15 },
+          { kg: 4, reps: 15 },
+          { kg: 6, reps: 12 },
+        ],
+      },
+      {
+        name: "Elevação Lateral Halter",
+        img: "img/elevacao-lateral-halteres.png",
+        sets: [
+          { kg: 10, reps: 15 },
+          { kg: 12, reps: 12 },
+          { kg: 12, reps: 12 },
+        ],
+      },
+      {
+        name: "Rosca Inclinada",
+        img: "img/rosca-inclinada.png",
+        sets: [
+          { kg: 10, reps: 12 },
+          { kg: 12, reps: 10 },
+          { kg: 12, reps: 10 },
+        ],
+      },
+    ],
+  },
+  TREINO_D: {
+    dayName: "Treino D",
+    region: "LEGS COMPLETO (QUADRÍCEPS, POSTERIOR, GLÚTEO E CORE)",
     cardio: { type: "Escada", time: 10, kcal: 85 },
     preStretch: [
       {
@@ -230,7 +313,7 @@ const workoutData = {
         ],
       },
       {
-        name: "Mesa Flexora",
+        name: "Mesa ou Cadeira Flexora",
         img: "img/mesa-flexora.png",
         sets: [
           { kg: 40, reps: 12 },
@@ -248,7 +331,26 @@ const workoutData = {
         ],
       },
       {
-        name: "Panturrilhas em Pé (Smith / Leg)",
+        name: "Cadeira Abdutora",
+        img: "img/cadeira-abdutora.png",
+        sets: [
+          { kg: 40, reps: 15 },
+          { kg: 45, reps: 12 },
+          { kg: 50, reps: 12 },
+        ],
+      },
+      {
+        name: "Copenhagen",
+        img: "img/copenhagen.png",
+        note: "Estabilidade de adutores e quadril (ótimo para chutes no Taekwondo). Conte o tempo em segundos por lado.",
+        sets: [
+          { kg: 0, reps: 25 },
+          { kg: 0, reps: 25 },
+          { kg: 0, reps: 25 },
+        ],
+      },
+      {
+        name: "Panturrilha em Pé",
         img: "img/panturrilha-pe.png",
         hasPlates: true,
         sets: [
@@ -258,167 +360,68 @@ const workoutData = {
           { kg: 50, reps: 15 },
         ],
       },
-    ],
-  },
-  TREINO_D: {
-    dayName: "Treino D",
-    region: "UPPER HÍBRIDO (OMBROS, PEITO, COSTAS E BRAÇOS)",
-    cardio: { type: "Escada", time: 15, kcal: 130 },
-    exercises: [
       {
-        name: "Desenvolvimento Halteres",
-        img: "img/desenvolvimento-halteres.png",
+        name: "Dead Bug",
+        img: "img/dead-bug.png",
+        note: "Core anti-extensão: mantenha a lombar totalmente colada no solo durante toda a execução.",
         sets: [
-          { kg: 18, reps: 10 },
-          { kg: 20, reps: 8 },
-          { kg: 20, reps: 8 },
-          { kg: 20, reps: 8 },
-        ],
-      },
-      {
-        name: "Crossover Polia Alta",
-        img: "img/crossover-polia-alta.png",
-        sets: [
-          { kg: 20, reps: 12 },
-          { kg: 25, reps: 10 },
-          { kg: 25, reps: 10 },
-        ],
-      },
-      {
-        name: "Remada Unilateral / Serrote",
-        img: "img/remada-serrote.png",
-        sets: [
-          { kg: 22, reps: 10 },
-          { kg: 24, reps: 10 },
-          { kg: 26, reps: 8 },
-        ],
-      },
-      {
-        name: "Elevação Lateral Halteres",
-        img: "img/elevacao-lateral-halteres.png",
-        sets: [
-          { kg: 10, reps: 15 },
-          { kg: 12, reps: 12 },
-          { kg: 12, reps: 12 },
-        ],
-      },
-      {
-        name: "Bi-set: Bíceps Bayesian + Tríceps V",
-        img: "img/biset-bracos.png",
-        note: "Execução: faça 10-12 reps de Bíceps Bayesian na polia baixa e, sem descanso, suba a polia/troque o pegador para fazer 10-12 reps de Tríceps Barra V. Descanse 75s apenas ao final dos dois.",
-        sets: [
-          { kg: 15, reps: 12 },
-          { kg: 15, reps: 10 },
-          { kg: 15, reps: 10 },
-        ],
-      },
-      {
-        name: "Abd. Remador / Bicicleta (Colchonete)",
-        img: "img/abd-remador.png",
-        sets: [
-          { kg: 0, reps: 20 },
-          { kg: 0, reps: 18 },
-          { kg: 0, reps: 15 },
+          { kg: 0, reps: 12 },
+          { kg: 0, reps: 12 },
+          { kg: 0, reps: 12 },
         ],
       },
     ],
   },
   TREINO_E: {
     dayName: "Treino E",
-    region: "FULLBODY METABÓLICO (FIM DE SEMANA)",
+    region: "BRAÇOS, POST. OMBRO, PANTURRILHA E CORE",
     cardio: { type: "Esteira", time: 20, kcal: 170 },
-    postStretch: [
-      {
-        title: "Abertura Lateral (Straddle Stretch)",
-        time: "2x 45-60s",
-        img: "img/abertura-lateral.png",
-        desc: "Sentado com pernas bem afastadas, incline o tronco à frente com a coluna reta (foco em chutes laterais/circulares).",
-      },
-      {
-        title: "Posterior de Coxa no Banco",
-        time: "2x 45s / perna",
-        img: "img/posterior-banco.png",
-        desc: "Calcanhar apoiado na altura do quadril, puxe a ponta do pé para você (foco em chutes frontais altos).",
-      },
-      {
-        title: "Avanço Profundo (Flexor de Quadril)",
-        time: "2x 45s / perna",
-        img: "img/avanco-profundo.png",
-        desc: "Joelho de trás no colchonete, empurre o quadril para frente para dar amplitude ao giro da perna de apoio.",
-      },
-      {
-        title: "Borboleta (Adutores)",
-        time: "2x 45s",
-        img: "img/borboleta.png",
-        desc: "Solas dos pés unidas, pressione suavemente os joelhos em direção ao solo com os cotovelos.",
-      },
-    ],
     exercises: [
       {
-        name: "Agachamento Livre ou Leg Horizontal",
-        img: "img/agachamento-livre.png",
+        name: "Rosca Direta Barra W",
+        img: "img/rosca-direta.png",
         hasPlates: true,
         sets: [
-          { kg: 50, reps: 12 },
-          { kg: 60, reps: 10 },
-          { kg: 60, reps: 10 },
+          { kg: 20, reps: 12 },
+          { kg: 24, reps: 10 },
+          { kg: 24, reps: 10 },
         ],
       },
       {
-        name: "Supino Inclinado Máquina",
-        img: "img/supino-inclinado-maquina.png",
+        name: "Tríceps Corda",
+        img: "img/triceps-corda.png",
         sets: [
-          { kg: 40, reps: 12 },
-          { kg: 45, reps: 10 },
-          { kg: 45, reps: 10 },
+          { kg: 25, reps: 12 },
+          { kg: 30, reps: 12 },
+          { kg: 30, reps: 10 },
         ],
       },
       {
-        name: "Puxada Alta Pegada Supinada",
-        img: "img/puxada-supinada.png",
+        name: "Prancha Lateral",
+        img: "img/prancha-lateral.png",
+        note: "Estabilidade lateral de core e oblíquos. Segure o tempo em segundos por lado.",
         sets: [
-          { kg: 45, reps: 12 },
-          { kg: 50, reps: 10 },
-          { kg: 50, reps: 10 },
+          { kg: 0, reps: 40 },
+          { kg: 0, reps: 40 },
+          { kg: 0, reps: 40 },
         ],
       },
       {
-        name: "Remada Aberta na Polia / Máquina (Escapular)",
-        img: "img/remada-aberta.png",
-        note: "Foco miolo das costas (romboides e trapézio médio): use pegada aberta com cotovelos afastados, esprema as escápulas no final e segure 1-2s.",
+        name: "Rosca Concentrada",
+        img: "img/rosca-concentrada.png",
         sets: [
-          { kg: 35, reps: 12 },
-          { kg: 40, reps: 12 },
-          { kg: 40, reps: 10 },
+          { kg: 10, reps: 12 },
+          { kg: 12, reps: 10 },
+          { kg: 12, reps: 10 },
         ],
       },
       {
-        name: "Cadeira Flexora",
-        img: "img/cadeira-flexora.png",
-        sets: [
-          { kg: 40, reps: 12 },
-          { kg: 45, reps: 12 },
-          { kg: 45, reps: 12 },
-        ],
-      },
-      {
-        name: "Bi-set: Elevação Lateral + Crucifixo Inverso",
-        img: "img/biset-ombros.png",
-        note: "Execução: faça 12-15 reps de Elevação Lateral na polia/halteres e, sem descanso, faça 12-15 reps de Crucifixo Inverso. Descanse 60s após o par.",
+        name: "Crucifixo Inverso",
+        img: "img/crucifixo-inverso.png",
         sets: [
           { kg: 10, reps: 15 },
-          { kg: 10, reps: 12 },
-          { kg: 10, reps: 12 },
-        ],
-      },
-      {
-        name: "Bi-set: Rosca Direta Polia + Tríceps Corda",
-        img: "img/biset-polia-bracos.png",
-        note: "Execução: faça 12 reps de Rosca Direta na polia baixa e, sem descanso, passe o cabo para cima e faça 12-15 reps de Tríceps Corda. Descanse 60s após o par.",
-        sets: [
-          { kg: 20, reps: 12 },
-          { kg: 25, reps: 12 },
-          { kg: 25, reps: 12 },
+          { kg: 12, reps: 12 },
+          { kg: 12, reps: 12 },
         ],
       },
       {
@@ -428,15 +431,6 @@ const workoutData = {
           { kg: 35, reps: 15 },
           { kg: 40, reps: 15 },
           { kg: 40, reps: 15 },
-        ],
-      },
-      {
-        name: "Prancha Isométrica",
-        img: "img/prancha-isometrica.png",
-        sets: [
-          { kg: 0, reps: 60 },
-          { kg: 0, reps: 60 },
-          { kg: 0, reps: 60 },
         ],
       },
     ],
