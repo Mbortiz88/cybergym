@@ -3374,15 +3374,30 @@ function registerTkdCheckinWithSound() {
 /* =========================================================
    v5.3.3 — DETECTA AUTOMATICAMENTE CARD 100% CONCLUÍDO
    ========================================================= */
+let _syncCardsRaf = null;
 function syncCompletedExerciseCards() {
-  document.querySelectorAll(".exercise-card").forEach((card) => {
-    const rows = card.querySelectorAll(".set-row");
-    if (!rows.length) {
-      card.classList.remove("all-sets-done");
-      return;
+  if (_syncCardsRaf) return;
+  _syncCardsRaf = requestAnimationFrame(() => {
+    _syncCardsRaf = null;
+    const cards = document.querySelectorAll(".exercise-card");
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      const rows = card.querySelectorAll(".set-row");
+      if (!rows.length) {
+        if (card.classList.contains("all-sets-done")) card.classList.remove("all-sets-done");
+        continue;
+      }
+      let allDone = true;
+      for (let j = 0; j < rows.length; j++) {
+        if (!rows[j].classList.contains("completed")) {
+          allDone = false;
+          break;
+        }
+      }
+      if (card.classList.contains("all-sets-done") !== allDone) {
+        card.classList.toggle("all-sets-done", allDone);
+      }
     }
-    const allDone = Array.from(rows).every((r) => r.classList.contains("completed"));
-    card.classList.toggle("all-sets-done", allDone);
   });
 }
 
@@ -3400,4 +3415,22 @@ function syncCompletedExerciseCards() {
   } else {
     attach();
   }
+})();
+
+
+/* =========================================================
+   v5.4.2 — OTIMIZAÇÕES DE PERFORMANCE & ÁUDIO NO ANDROID
+   ========================================================= */
+(function initAndroidAudioResume() {
+  const resumeIfNeeded = () => {
+    try {
+      if (typeof audioCtx !== "undefined" && audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    } catch (e) {}
+  };
+  document.addEventListener("pointerdown", resumeIfNeeded, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") resumeIfNeeded();
+  });
 })();
