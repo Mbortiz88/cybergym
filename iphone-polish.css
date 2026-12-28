@@ -3234,8 +3234,8 @@ select,
 .exercise-card {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  contain: layout style paint !important;
-  transform: translateZ(0) !important;
+  /* contain: layout style paint removed for smooth scrolling */
+  /* transform: translateZ(0) removed for smooth scrolling */
   background:
     radial-gradient(ellipse 95% 60% at 10% 0%, rgba(14, 165, 233, 0.22) 0%, transparent 60%),
     radial-gradient(ellipse 80% 55% at 95% 100%, rgba(99, 102, 241, 0.14) 0%, transparent 60%),
@@ -3324,7 +3324,7 @@ html, body {
   background-color: var(--cy-bg) !important;
   color: var(--cy-text) !important;
   -webkit-tap-highlight-color: transparent !important;
-  overscroll-behavior-y: contain !important;
+  /* overscroll-behavior-y: contain removed for smooth Android scrolling */
   font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
@@ -3342,7 +3342,7 @@ html, body {
   padding: 14px 13px 12px !important;
   margin-bottom: 14px !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34) !important;
-  contain: layout style paint !important;
+  /* contain: layout style paint removed for smooth scrolling */
   transition: border-color 0.2s ease, background 0.2s ease !important;
 }
 
@@ -3735,8 +3735,8 @@ html, body {
     0 12px 26px rgba(0, 0, 0, 0.48) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  contain: layout style paint !important;
-  transform: translateZ(0) !important;
+  /* contain: layout style paint removed for smooth scrolling */
+  /* transform: translateZ(0) removed for smooth scrolling */
 }
 
 /* Cantos HUD (L-brackets) nos 4 cantos do card — zero custo de animação */
@@ -3971,4 +3971,17 @@ html, body {
   background: rgba(4, 12, 24, 0.98) !important;
   border-top: 1px solid rgba(0, 229, 255, 0.32) !important;
   box-shadow: 0 -4px 20px rgba(0, 229, 255, 0.08) !important;
+}
+
+
+/* =========================================================
+   v6.0.1 — CORREÇÃO DEFINITIVA DE ROLAGEM NO ANDROID
+   ========================================================= */
+html, body, .workout-container, .app-screen, .exercise-card, .set-row {
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.exercise-card {
+  overflow: visible !important;
 }
