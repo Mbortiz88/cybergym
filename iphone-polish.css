@@ -3299,3 +3299,676 @@ select,
     box-shadow: none !important;
   }
 }
+
+
+/* =========================================================
+   v5.5.0 — ANDROID FIRST REDESIGN (FLUÍDO, LIMPO & MODERNO)
+   ========================================================= */
+
+:root {
+  --cy-bg: #07111e;
+  --cy-surface: #0d1a2d;
+  --cy-surface-elev: #12233b;
+  --cy-border: rgba(56, 189, 248, 0.22);
+  --cy-accent: #38bdf8;
+  --cy-accent-soft: rgba(56, 189, 248, 0.14);
+  --cy-success: #10b981;
+  --cy-success-soft: rgba(16, 185, 129, 0.16);
+  --cy-text: #f1f5f9;
+  --cy-muted: #94a3b8;
+  --safe-b: max(env(safe-area-inset-bottom, 0px), 10px);
+}
+
+/* Base nativa para Android Chrome (scroll suave e sem flash azul no toque) */
+html, body {
+  background-color: var(--cy-bg) !important;
+  color: var(--cy-text) !important;
+  -webkit-tap-highlight-color: transparent !important;
+  overscroll-behavior-y: contain !important;
+  font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* Espaçamento confortável no fim da tela considerando barra de gestos/botões Android */
+.workout-container,
+.app-screen {
+  padding-bottom: calc(165px + var(--safe-b)) !important;
+}
+
+/* Cards de exercício mais limpos, rápidos e legíveis no Android */
+.exercise-card {
+  background: linear-gradient(165deg, #102038 0%, #0b1627 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.2) !important;
+  border-radius: 18px !important;
+  padding: 14px 13px 12px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34) !important;
+  contain: layout style paint !important;
+  transition: border-color 0.2s ease, background 0.2s ease !important;
+}
+
+.exercise-card::before {
+  display: none !important;
+}
+
+.exercise-card::after {
+  height: 3px !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  border-radius: 18px 18px 0 0 !important;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), #38bdf8, rgba(56, 189, 248, 0.1)) !important;
+  opacity: 0.7 !important;
+}
+
+.exercise-card.all-sets-done {
+  background: linear-gradient(165deg, #0c2c2a 0%, #081c1f 100%) !important;
+  border-color: rgba(16, 185, 129, 0.65) !important;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.16) !important;
+}
+
+.exercise-card.all-sets-done::after {
+  background: linear-gradient(90deg, #059669, #34d399, #059669) !important;
+  opacity: 1 !important;
+}
+
+/* Cabeçalho do exercício com respiro e tipografia nítida */
+.exercise-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+  padding-bottom: 9px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+
+.exercise-title {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.2 !important;
+  color: #f8fafc !important;
+}
+
+/* Botões de ação do card com área de toque confortável no Android (mínimo ~34px altura) */
+.btn-plates,
+.btn-img-toggle,
+.btn-hist {
+  min-height: 32px !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  transition: transform 0.1s ease, background 0.15s ease !important;
+}
+
+.btn-plates:active,
+.btn-img-toggle:active,
+.btn-hist:active {
+  transform: scale(0.94) !important;
+}
+
+/* Linhas de série mais altas e confortáveis para o dedo (48px target) */
+.sets-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+
+.set-row {
+  min-height: 48px !important;
+  padding: 6px 8px !important;
+  border-radius: 12px !important;
+  background: rgba(18, 35, 59, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  border-left: 3px solid rgba(56, 189, 248, 0.6) !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.set-row.completed {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  border-left: 3px solid #10b981 !important;
+}
+
+.set-label {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+}
+
+.control-group {
+  height: 36px !important;
+  border-radius: 10px !important;
+  background: #081220 !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+}
+
+.btn-adjust {
+  width: 32px !important;
+  height: 34px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #38bdf8 !important;
+  border-radius: 8px !important;
+}
+
+.val-input {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #f8fafc !important;
+}
+
+.check-btn,
+.check-box {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+}
+
+/* Barra inferior de navegação (estilo app Android nativo com pílula ativa) */
+.bottom-nav,
+.app-bottom-nav {
+  padding-bottom: var(--safe-b) !important;
+  background: rgba(9, 17, 30, 0.96) !important;
+  border-top: 1px solid rgba(56, 189, 248, 0.18) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Barra flutuante do cronômetro acoplada com folga acima da navegação */
+.mini-timer-bar,
+.floating-dock {
+  bottom: calc(70px + var(--safe-b)) !important;
+  border-radius: 16px !important;
+  background: rgba(13, 26, 45, 0.95) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Feedback de toque suave em botões gerais */
+button:active {
+  opacity: 0.88 !important;
+}
+
+
+/* =========================================================
+   v5.5.1 — NEON CYBERHUD TOTAL (TREINOS, CALENDÁRIO & CAMPOS)
+   ========================================================= */
+
+:root {
+  --neon-cyan: #00e5ff;
+  --neon-cyan-soft: rgba(0, 229, 255, 0.16);
+  --neon-cyan-border: rgba(0, 229, 255, 0.62);
+  --neon-emerald: #10f5a0;
+  --neon-emerald-soft: rgba(16, 245, 160, 0.16);
+  --neon-amber: #fbbf24;
+  --neon-surface: #0a1b30;
+  --neon-surface-deep: #071426;
+}
+
+/* Fundo geral mais vivo e tecnológico (malha neon sutil + glow radial) */
+html, body {
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(0, 229, 255, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 40% at 100% 100%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
+    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    #050d1a !important;
+  background-size: auto, auto, 28px 28px, 28px 28px, auto !important;
+}
+
+/* Todos os cards principais (Treinos, Calendário, Check-in Manual, Dash/Evolução) com borda e glow neon */
+.exercise-card,
+.dash-section-card,
+.manual-checkin-hud-card,
+.dash-hud-card,
+.calendar-card,
+.annual-seasons-wrap {
+  background:
+    radial-gradient(ellipse 90% 55% at 8% 0%, rgba(0, 229, 255, 0.15) 0%, transparent 55%),
+    linear-gradient(155deg, rgba(12, 30, 54, 0.96) 0%, rgba(7, 19, 36, 0.98) 100%) !important;
+  border: 1.5px solid rgba(0, 229, 255, 0.55) !important;
+  box-shadow:
+    0 0 14px rgba(0, 229, 255, 0.16),
+    inset 0 1px 0 rgba(165, 243, 252, 0.25),
+    0 10px 24px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Cantos luminosos de volta nos cards de exercício, agora ultra-leves */
+.exercise-card::after {
+  background: linear-gradient(90deg, transparent, #00e5ff, #a5f3fc, #00e5ff, transparent) !important;
+  opacity: 0.95 !important;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.65) !important;
+}
+
+/* Linhas de série dos treinos com destaque neon azul/ciano */
+.set-row {
+  background: linear-gradient(90deg, rgba(14, 38, 68, 0.88) 0%, rgba(9, 24, 46, 0.92) 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.38) !important;
+  border-left: 3px solid #00e5ff !important;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.10), inset 0 1px 0 rgba(165, 243, 252, 0.08) !important;
+}
+
+/* Campos de Carga/Reps, Inputs, Selects e Data com fundo azul-neon escuro e borda elétrica */
+.control-group,
+.mc-hud-select,
+.mc-hud-input,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  background: linear-gradient(180deg, rgba(6, 22, 42, 0.96) 0%, rgba(8, 28, 52, 0.96) 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.48) !important;
+  color: #e0f7ff !important;
+  box-shadow:
+    0 0 8px rgba(0, 229, 255, 0.12),
+    inset 0 0 10px rgba(0, 229, 255, 0.06) !important;
+}
+
+.control-group:focus-within,
+.mc-hud-select:focus,
+.mc-hud-input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #00e5ff !important;
+  box-shadow:
+    0 0 14px rgba(0, 229, 255, 0.36),
+    inset 0 0 12px rgba(0, 229, 255, 0.12) !important;
+}
+
+/* Botões - / + dentro dos treinos mais acesos */
+.btn-adjust {
+  color: #00e5ff !important;
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.5) !important;
+}
+
+/* Número da série com acabamento neon */
+.set-label {
+  background: rgba(0, 229, 255, 0.12) !important;
+  border: 1px solid rgba(0, 229, 255, 0.45) !important;
+  color: #7dd3fc !important;
+}
+
+/* Botões de ação do card (Anilhas / Execução / Histórico / + Série Extra) */
+.btn-img-toggle,
+.btn-hist,
+.btn-add-set {
+  background: rgba(0, 229, 255, 0.12) !important;
+  border: 1px solid rgba(0, 229, 255, 0.52) !important;
+  color: #bae6fd !important;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.14) !important;
+}
+
+.btn-plates {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border: 1px solid rgba(251, 191, 36, 0.65) !important;
+  color: #fde68a !important;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.18) !important;
+}
+
+/* Checkboxes / Botão OK ainda não marcado */
+.check-btn,
+.check-box {
+  background: rgba(6, 22, 42, 0.92) !important;
+  border: 1.5px solid rgba(0, 229, 255, 0.45) !important;
+  box-shadow: inset 0 0 8px rgba(0, 229, 255, 0.08) !important;
+}
+
+/* Estado CONCLUÍDO (Série e Card) em Verde Neon Elétrico */
+.set-row.completed {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.24) 0%, rgba(8, 38, 38, 0.92) 100%) !important;
+  border: 1px solid rgba(16, 245, 160, 0.72) !important;
+  border-left: 3.5px solid #10f5a0 !important;
+  box-shadow: 0 0 14px rgba(16, 245, 160, 0.22) !important;
+}
+
+.set-row.completed .set-label {
+  background: rgba(16, 245, 160, 0.2) !important;
+  border-color: rgba(16, 245, 160, 0.65) !important;
+  color: #6ee7b7 !important;
+}
+
+.set-row.completed .control-group {
+  border-color: rgba(16, 245, 160, 0.55) !important;
+  box-shadow: 0 0 8px rgba(16, 245, 160, 0.14) !important;
+}
+
+.set-row.completed .check-btn,
+.set-row.completed .check-box {
+  background: linear-gradient(135deg, #10f5a0 0%, #059669 100%) !important;
+  border-color: #a7f3d0 !important;
+  color: #022c22 !important;
+  box-shadow: 0 0 16px rgba(16, 245, 160, 0.5) !important;
+}
+
+.exercise-card.all-sets-done {
+  background:
+    radial-gradient(ellipse 90% 55% at 10% 0%, rgba(16, 245, 160, 0.18) 0%, transparent 55%),
+    linear-gradient(155deg, rgba(10, 44, 42, 0.96) 0%, rgba(6, 26, 28, 0.98) 100%) !important;
+  border: 1.5px solid rgba(16, 245, 160, 0.85) !important;
+  box-shadow:
+    0 0 22px rgba(16, 245, 160, 0.26),
+    inset 0 1px 0 rgba(167, 243, 208, 0.3) !important;
+}
+
+.exercise-card.all-sets-done::after {
+  background: linear-gradient(90deg, #059669, #10f5a0, #a7f3d0, #10f5a0, #059669) !important;
+  box-shadow: 0 0 10px rgba(16, 245, 160, 0.7) !important;
+}
+
+/* Botão de anexar foto e células do calendário */
+.mc-photo-btn {
+  background: rgba(0, 229, 255, 0.10) !important;
+  border: 1.5px dashed rgba(0, 229, 255, 0.55) !important;
+  color: #a5f3fc !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.12) !important;
+}
+
+.cal-day,
+.calendar-day,
+.gymrats-day {
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  background: rgba(8, 24, 44, 0.82) !important;
+}
+
+.cal-day.active,
+.cal-day.trained,
+.gymrats-day.trained {
+  border-color: #10f5a0 !important;
+  box-shadow: 0 0 10px rgba(16, 245, 160, 0.32) !important;
+}
+
+
+/* =========================================================
+   v6.0.0 — CYBERHUD ULTRA (VISUAL FUTURISTA & ANDROID FAST)
+   ========================================================= */
+
+:root {
+  --hud-bg: #030a14;
+  --hud-panel: #081526;
+  --hud-panel-deep: #050e1b;
+  --hud-cyan: #00e5ff;
+  --hud-cyan-dim: rgba(0, 229, 255, 0.42);
+  --hud-cyan-soft: rgba(0, 229, 255, 0.12);
+  --hud-green: #10f5a0;
+  --hud-green-dim: rgba(16, 245, 160, 0.52);
+  --hud-green-soft: rgba(16, 245, 160, 0.14);
+  --hud-amber: #fbbf24;
+  --hud-text: #f0f9ff;
+  --hud-muted: #7dd3fc;
+}
+
+/* Fundo tático com grade cibernética sutil e glow orbital */
+html, body {
+  background:
+    radial-gradient(ellipse 85% 38% at 50% -5%, rgba(0, 229, 255, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 35% at 100% 100%, rgba(16, 245, 160, 0.08) 0%, transparent 55%),
+    linear-gradient(rgba(0, 229, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.032) 1px, transparent 1px),
+    #030a14 !important;
+  background-size: auto, auto, 30px 30px, 30px 30px, auto !important;
+  color: var(--hud-text) !important;
+}
+
+/* Cards de exercício estilo painel de nave / telemetria HUD */
+.exercise-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  padding: 15px 13px 13px !important;
+  margin-bottom: 16px !important;
+  background:
+    radial-gradient(ellipse 90% 50% at 0% 0%, rgba(0, 229, 255, 0.14) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 45% at 100% 100%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
+    linear-gradient(160deg, rgba(10, 26, 48, 0.96) 0%, rgba(5, 14, 28, 0.98) 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.42) !important;
+  box-shadow:
+    0 0 18px rgba(0, 229, 255, 0.12),
+    inset 0 1px 0 rgba(186, 230, 253, 0.22),
+    0 12px 26px rgba(0, 0, 0, 0.48) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  contain: layout style paint !important;
+  transform: translateZ(0) !important;
+}
+
+/* Cantos HUD (L-brackets) nos 4 cantos do card — zero custo de animação */
+.exercise-card::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 16px !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  background:
+    linear-gradient(to right, #00e5ff 2.5px, transparent 2.5px) 0 0,
+    linear-gradient(to bottom, #00e5ff 2.5px, transparent 2.5px) 0 0,
+    linear-gradient(to left, #00e5ff 2.5px, transparent 2.5px) 100% 0,
+    linear-gradient(to bottom, #00e5ff 2.5px, transparent 2.5px) 100% 0,
+    linear-gradient(to right, #00e5ff 2.5px, transparent 2.5px) 0 100%,
+    linear-gradient(to top, #00e5ff 2.5px, transparent 2.5px) 0 100%,
+    linear-gradient(to left, #00e5ff 2.5px, transparent 2.5px) 100% 100%,
+    linear-gradient(to top, #00e5ff 2.5px, transparent 2.5px) 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-size: 16px 16px !important;
+  opacity: 0.92 !important;
+}
+
+/* Feixe laser superior */
+.exercise-card::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 16px !important;
+  right: 16px !important;
+  width: auto !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, #00e5ff, #e0f7ff, #00e5ff, transparent) !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.75) !important;
+  opacity: 0.95 !important;
+  z-index: 2 !important;
+}
+
+/* Cabeçalho do exercício com barra lateral neon */
+.exercise-header {
+  border-bottom: 1px solid rgba(0, 229, 255, 0.16) !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.exercise-title {
+  border-left: 3px solid #00e5ff !important;
+  padding-left: 9px !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  color: #f0f9ff !important;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.25) !important;
+}
+
+/* Botões de ação com estética tática */
+.btn-plates {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.22) 0%, rgba(180, 83, 9, 0.18) 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.75) !important;
+  color: #fef08a !important;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2) !important;
+  border-radius: 9px !important;
+}
+
+.btn-img-toggle {
+  background: linear-gradient(180deg, rgba(0, 229, 255, 0.16) 0%, rgba(14, 116, 144, 0.18) 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.6) !important;
+  color: #bae6fd !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.16) !important;
+  border-radius: 9px !important;
+}
+
+.btn-hist {
+  background: linear-gradient(180deg, rgba(16, 245, 160, 0.14) 0%, rgba(5, 150, 105, 0.16) 100%) !important;
+  border: 1px solid rgba(16, 245, 160, 0.55) !important;
+  color: #a7f3d0 !important;
+  box-shadow: 0 0 10px rgba(16, 245, 160, 0.15) !important;
+  border-radius: 9px !important;
+}
+
+/* Linhas de série futuristas */
+.set-row {
+  background: linear-gradient(90deg, rgba(12, 34, 62, 0.9) 0%, rgba(7, 20, 40, 0.94) 100%) !important;
+  border: 1px solid rgba(0, 229, 255, 0.34) !important;
+  border-left: 3px solid #00e5ff !important;
+  border-radius: 12px !important;
+  min-height: 50px !important;
+  padding: 6px 8px !important;
+}
+
+.set-label {
+  background: rgba(0, 229, 255, 0.14) !important;
+  border: 1px solid rgba(0, 229, 255, 0.58) !important;
+  color: #e0f7ff !important;
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace !important;
+  font-weight: 800 !important;
+  border-radius: 8px !important;
+}
+
+.control-group {
+  background: #040c18 !important;
+  border: 1px solid rgba(0, 229, 255, 0.48) !important;
+  border-radius: 10px !important;
+  height: 36px !important;
+  box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.08) !important;
+}
+
+.val-input {
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.btn-adjust {
+  color: #00e5ff !important;
+  font-weight: 800 !important;
+  font-size: 17px !important;
+}
+
+.check-btn,
+.check-box {
+  background: #040c18 !important;
+  border: 1.5px solid rgba(0, 229, 255, 0.55) !important;
+  border-radius: 10px !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+
+/* Botão + Série Extra estilo HUD centralizado */
+.btn-add-set {
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 229, 255, 0.58) !important;
+  background: linear-gradient(180deg, rgba(0, 229, 255, 0.14) 0%, rgba(7, 26, 48, 0.9) 100%) !important;
+  color: #e0f7ff !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.18) !important;
+}
+
+/* Série CONCLUÍDA em Verde Neon */
+.set-row.completed {
+  background: linear-gradient(90deg, rgba(16, 245, 160, 0.22) 0%, rgba(6, 36, 36, 0.94) 100%) !important;
+  border: 1px solid rgba(16, 245, 160, 0.8) !important;
+  border-left: 3.5px solid #10f5a0 !important;
+  box-shadow: 0 0 14px rgba(16, 245, 160, 0.24) !important;
+}
+
+.set-row.completed .set-label {
+  background: rgba(16, 245, 160, 0.2) !important;
+  border-color: #10f5a0 !important;
+  color: #a7f3d0 !important;
+}
+
+.set-row.completed .control-group {
+  border-color: rgba(16, 245, 160, 0.65) !important;
+}
+
+.set-row.completed .check-btn,
+.set-row.completed .check-box {
+  background: linear-gradient(135deg, #10f5a0 0%, #059669 100%) !important;
+  border-color: #d1fae5 !important;
+  color: #022c22 !important;
+  box-shadow: 0 0 16px rgba(16, 245, 160, 0.58) !important;
+}
+
+/* Card 100% CONCLUÍDO — todos os 4 brackets e borda fecham em Verde Esmeralda Neon */
+.exercise-card.all-sets-done {
+  background:
+    radial-gradient(ellipse 90% 50% at 0% 0%, rgba(16, 245, 160, 0.2) 0%, transparent 58%),
+    linear-gradient(160deg, rgba(8, 42, 40, 0.96) 0%, rgba(4, 22, 24, 0.98) 100%) !important;
+  border: 1.5px solid rgba(16, 245, 160, 0.9) !important;
+  box-shadow:
+    0 0 24px rgba(16, 245, 160, 0.28),
+    inset 0 1px 0 rgba(209, 250, 229, 0.35) !important;
+}
+
+.exercise-card.all-sets-done::before {
+  background:
+    linear-gradient(to right, #10f5a0 3px, transparent 3px) 0 0,
+    linear-gradient(to bottom, #10f5a0 3px, transparent 3px) 0 0,
+    linear-gradient(to left, #10f5a0 3px, transparent 3px) 100% 0,
+    linear-gradient(to bottom, #10f5a0 3px, transparent 3px) 100% 0,
+    linear-gradient(to right, #10f5a0 3px, transparent 3px) 0 100%,
+    linear-gradient(to top, #10f5a0 3px, transparent 3px) 0 100%,
+    linear-gradient(to left, #10f5a0 3px, transparent 3px) 100% 100%,
+    linear-gradient(to top, #10f5a0 3px, transparent 3px) 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-size: 20px 20px !important;
+}
+
+.exercise-card.all-sets-done::after {
+  background: linear-gradient(90deg, transparent, #10f5a0, #d1fae5, #10f5a0, transparent) !important;
+  box-shadow: 0 0 12px rgba(16, 245, 160, 0.85) !important;
+}
+
+.exercise-card.all-sets-done .exercise-title {
+  border-left-color: #10f5a0 !important;
+  color: #a7f3d0 !important;
+  text-shadow: 0 0 12px rgba(16, 245, 160, 0.4) !important;
+}
+
+/* Unificação visual dos outros cards (Calendário, Check-in Manual, Evolução, Timer e Nav) */
+.dash-section-card,
+.manual-checkin-hud-card,
+.dash-hud-card,
+.calendar-card,
+.annual-seasons-wrap {
+  border-radius: 16px !important;
+  border: 1px solid rgba(0, 229, 255, 0.48) !important;
+  background:
+    radial-gradient(ellipse 90% 48% at 0% 0%, rgba(0, 229, 255, 0.14) 0%, transparent 55%),
+    linear-gradient(160deg, rgba(10, 26, 48, 0.96) 0%, rgba(5, 14, 28, 0.98) 100%) !important;
+  box-shadow:
+    0 0 16px rgba(0, 229, 255, 0.12),
+    inset 0 1px 0 rgba(186, 230, 253, 0.18) !important;
+}
+
+.mini-timer-bar,
+.floating-dock {
+  background: rgba(6, 18, 34, 0.96) !important;
+  border: 1px solid rgba(0, 229, 255, 0.65) !important;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.22), 0 10px 26px rgba(0, 0, 0, 0.52) !important;
+}
+
+.bottom-nav,
+.app-bottom-nav {
+  background: rgba(4, 12, 24, 0.98) !important;
+  border-top: 1px solid rgba(0, 229, 255, 0.32) !important;
+  box-shadow: 0 -4px 20px rgba(0, 229, 255, 0.08) !important;
+}
