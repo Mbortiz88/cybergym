@@ -3434,3 +3434,36 @@ function syncCompletedExerciseCards() {
     if (document.visibilityState === "visible") resumeIfNeeded();
   });
 })();
+
+
+/* =========================================================
+   v5.5.0 — FEEDBACK HÁPTICO NATIVO ANDROID (VIBRATION API)
+   ========================================================= */
+function androidHaptic(pattern = 18) {
+  try {
+    if (navigator && typeof navigator.vibrate === "function") {
+      navigator.vibrate(pattern);
+    }
+  } catch (e) {}
+}
+
+(function initAndroidHapticHooks() {
+  const bindHaptics = () => {
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!target || !target.closest) return;
+      if (target.closest(".check-btn, .check-box")) {
+        androidHaptic(28);
+      } else if (target.closest(".btn-adjust")) {
+        androidHaptic(12);
+      } else if (target.closest(".btn-plates, .btn-img-toggle, .btn-hist, .btn-add-set")) {
+        androidHaptic(15);
+      }
+    }, { passive: true });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindHaptics);
+  } else {
+    bindHaptics();
+  }
+})();
