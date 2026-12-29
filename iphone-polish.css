@@ -3985,3 +3985,93 @@ html, body, .workout-container, .app-screen, .exercise-card, .set-row {
 .exercise-card {
   overflow: visible !important;
 }
+
+
+/* =========================================================
+   v6.1.0 — TURBO ANDROID PERFORMANCE (ZERO BLUR & ZERO JANK)
+   ========================================================= */
+
+/* Remove backdrop-filter de cabeçalhos fixos/sticky e barras que travam a rolagem no Android */
+.workout-hud-header,
+.main-nav-container,
+.mini-timer-bar,
+.floating-dock,
+.bottom-nav,
+.app-bottom-nav,
+#tkdScreen .tkd-belt-box {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Desativa animações infinitas de feixe e pulso que rodam em loop na GPU durante o treino */
+#mainHeader::after,
+.tkd-banner-arena::after,
+.workout-hud-header::after,
+#tkdScreen .tkd-belt-controls button.tkd-ready-pulse,
+.tkd-energy-node {
+  animation: none !important;
+}
+
+/* Remove drop-shadow em cadeia de títulos e ícones que forçam software rendering no Android */
+.tkd-kr-title,
+body.tkd-theme-active .nav-item.active svg,
+body.tkd-theme-active .bottom-nav button.active svg,
+#dashStatsGrid .dash-hud-icon,
+.mc-hud-icon {
+  filter: none !important;
+}
+
+/* Simplifica o fundo do body: 1 gradiente + grade leve em vez de 5 camadas compostas */
+html, body {
+  background-color: #040c18 !important;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+}
+
+/* Simplifica .exercise-card para compositing instantâneo em 60/120fps no Android */
+.exercise-card {
+  background: linear-gradient(165deg, #0b1c34 0%, #061020 100%) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42) !important;
+}
+
+.exercise-card::after {
+  box-shadow: none !important;
+}
+
+.exercise-card.all-sets-done {
+  background: linear-gradient(165deg, #092b2a 0%, #05181a 100%) !important;
+  box-shadow: 0 6px 18px rgba(16, 245, 160, 0.2) !important;
+}
+
+.exercise-card.all-sets-done::after {
+  box-shadow: none !important;
+}
+
+/* Simplifica sombras das linhas de série e controles para resposta imediata ao toque */
+.set-row {
+  background: #091a30 !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+.set-row.completed {
+  background: #092928 !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+.set-row.completed::after,
+.exercise-card.all-sets-done::after {
+  animation: none !important;
+}
+
+.control-group {
+  box-shadow: none !important;
+}
+
+.check-btn,
+.check-box {
+  box-shadow: none !important;
+}
