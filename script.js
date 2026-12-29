@@ -2244,7 +2244,6 @@ function tC(i, j) {
   const row = document.getElementById(`row_${i}_${j}`);
 
   row.classList.remove("completed");
-  void row.offsetWidth;
 
   btn.classList.toggle("checked");
   saveS(i, j);
