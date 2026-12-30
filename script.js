@@ -1233,7 +1233,7 @@ function renderGymRatsCalendar() {
           }
           <div style="flex: 1">
             <strong>${l.title}</strong><br/>
-            <span style="color:#8ea4bf;font-size:10px;">${l.details || ""}</span>
+            <span style="color:#bf959f;font-size:10px;">${l.details || ""}</span>
           </div>
           <button type="button" class="btn-del-checkin" onclick="deleteCheckinItem('${l.id}')">✕</button>
         </div>`,
@@ -1397,7 +1397,7 @@ function renderMeasurementsList() {
   if (!el) return;
   const list = JSON.parse(localStorage.getItem("g_measures_list")) || [];
   if (!list.length) {
-    el.innerHTML = `<div class="pr-summary-row" style="justify-content:center;color:#7a8fa8;">Nenhuma medição registrada ainda.</div>`;
+    el.innerHTML = `<div class="pr-summary-row" style="justify-content:center;color:#a87a6b;">Nenhuma medição registrada ainda.</div>`;
     return;
   }
 
@@ -1732,7 +1732,7 @@ function renderDashboard() {
 
   prList.innerHTML =
     prRowsHtml ||
-    `<div class="pr-summary-row" style="justify-content:center;color:#7a8fa8;">Finalize um treino para exibir seus recordes aqui.</div>`;
+    `<div class="pr-summary-row" style="justify-content:center;color:#a87a6b;">Finalize um treino para exibir seus recordes aqui.</div>`;
 }
 
 function exportBackup() {
@@ -2115,13 +2115,19 @@ function renderWorkout(k) {
     .join("");
 
   cont.innerHTML += `
-    <div class="cardio-card">
+    <div class="cardio-card cardio-ecg-monitor">
         <div class="cardio-header">
             <span class="cyber-header-title">
-                <svg class="cyber-card-svg accent-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <svg class="cyber-card-svg cardio-ecg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 8.5 5 11.5 19 14.5 9 17 12 22 12"/></svg>
                 CARDIO PÓS-TREINO
             </span>
-            <span class="cyber-tag-pill">AERÓBIO</span>
+            <span class="cyber-tag-pill cardio-ecg-pill">BPM • AERÓBIO</span>
+        </div>
+        <div class="cardio-ecg-strip" aria-hidden="true">
+            <svg viewBox="0 0 360 36" preserveAspectRatio="none" class="cardio-ecg-svg">
+                <polyline class="cardio-ecg-line" points="0,20 45,20 55,15 62,20 75,20 82,25 89,4 97,32 104,16 112,20 155,20 165,15 172,20 185,20 192,25 199,4 207,32 214,16 222,20 265,20 275,15 282,20 295,20 302,25 309,4 317,32 324,16 332,20 360,20"/>
+            </svg>
+            <div class="cardio-ecg-scanner"></div>
         </div>
         
         <button type="button" class="cardio-drawer-trigger" id="cardioDrawerTrigger" onclick="toggleCardioDrawer()">
@@ -2510,7 +2516,7 @@ function showH(name) {
 
   if (!h.length) {
     list.innerHTML =
-      '<div class="history-item" style="justify-content:center;color:#7a8fa8;">Sem registros ainda</div>';
+      '<div class="history-item" style="justify-content:center;color:#a87a6b;">Sem registros ainda</div>';
   } else {
     [...h].reverse().forEach((e) => {
       list.innerHTML += `<div class="history-item"><span>${e.date}</span><span>${e.max} KG</span></div>`;
@@ -3041,6 +3047,38 @@ const KOREAN_NUMBERS_DATA = [
 ];
 
 let krSeqTimer = null;
+let krSeqActive = false;
+let krCachedVoice = null;
+
+function getBestKoreanVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  if (krCachedVoice) return krCachedVoice;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+
+  // Prefer natural/neural/Google/Samsung ko-KR voices over robotic defaults
+  const koVoices = voices.filter((v) =>
+    (v.lang || "").toLowerCase().startsWith("ko")
+  );
+  if (!koVoices.length) return null;
+
+  const preferred =
+    koVoices.find((v) => /natural|neural|google|yuna|sora|heami|samsung/i.test(v.name) && v.lang.toLowerCase() === "ko-kr") ||
+    koVoices.find((v) => v.lang.toLowerCase() === "ko-kr") ||
+    koVoices[0];
+
+  krCachedVoice = preferred;
+  return preferred;
+}
+
+// Preload voices as soon as Android Chrome / iOS Safari finishes loading them
+if (typeof window !== "undefined" && "speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => {
+    krCachedVoice = null;
+    getBestKoreanVoice();
+  };
+  getBestKoreanVoice();
+}
 
 function highlightKrNumberBtn(num) {
   document.querySelectorAll(".tkd-kr-num-btn").forEach((btn) => {
@@ -3048,49 +3086,72 @@ function highlightKrNumberBtn(num) {
   });
 }
 
-function speakKoreanNumber(num, hangul, roman) {
+function speakKoreanNumber(num, hangul, roman, onDoneCallback) {
   highlightKrNumberBtn(num);
   const calloutEl = document.getElementById("tkdKrCalloutText");
   if (calloutEl) {
     calloutEl.textContent = `${String(num).padStart(2, "0")} • ${hangul} (${roman})`;
   }
 
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    highlightKrNumberBtn(0);
+    if (typeof onDoneCallback === "function") onDoneCallback();
+  };
+
   try {
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(hangul);
       utter.lang = "ko-KR";
-      utter.rate = 0.92;
-      utter.onend = () => highlightKrNumberBtn(0);
-      utter.onerror = () => highlightKrNumberBtn(0);
+      const voice = getBestKoreanVoice();
+      if (voice) utter.voice = voice;
+      utter.rate = 1.05;
+      utter.pitch = 1.0;
+      utter.volume = 1.0;
+      utter.onend = () => finish();
+      utter.onerror = () => finish();
       window.speechSynthesis.speak(utter);
-      setTimeout(() => highlightKrNumberBtn(0), 1100);
+      // Failsafe timeout only in case Android speech engine hangs
+      krSeqTimer = setTimeout(() => finish(), 1450);
       return;
     }
   } catch {}
 
-  setTimeout(() => highlightKrNumberBtn(0), 750);
+  krSeqTimer = setTimeout(() => finish(), 700);
+}
+
+function stopKoreanCountSequence() {
+  krSeqActive = false;
+  if (krSeqTimer) {
+    clearTimeout(krSeqTimer);
+    krSeqTimer = null;
+  }
+  try {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  } catch {}
+  highlightKrNumberBtn(0);
+  const btn = document.getElementById("tkdCountSeqBtn");
+  if (btn) btn.textContent = "▶ CONTAR 1–10";
 }
 
 function playKoreanCountSequence() {
   const btn = document.getElementById("tkdCountSeqBtn");
-  if (krSeqTimer) {
-    clearInterval(krSeqTimer);
-    krSeqTimer = null;
-    highlightKrNumberBtn(0);
-    if (btn) btn.textContent = "▶ CONTAR 1–10";
+  if (krSeqActive) {
+    stopKoreanCountSequence();
     return;
   }
 
+  krSeqActive = true;
   if (btn) btn.textContent = "⏹ PARAR";
   let idx = 0;
 
   const step = () => {
+    if (!krSeqActive) return;
     if (idx >= KOREAN_NUMBERS_DATA.length) {
-      clearInterval(krSeqTimer);
-      krSeqTimer = null;
-      highlightKrNumberBtn(0);
-      if (btn) btn.textContent = "▶ CONTAR 1–10";
+      stopKoreanCountSequence();
       const calloutEl = document.getElementById("tkdKrCalloutText");
       if (calloutEl) {
         calloutEl.textContent = "차렷 (Charyeot) • 경례 (Kyung Ree) • 준비 (Joonbi)";
@@ -3098,12 +3159,15 @@ function playKoreanCountSequence() {
       return;
     }
     const item = KOREAN_NUMBERS_DATA[idx];
-    speakKoreanNumber(item.num, item.hangul, item.roman);
     idx++;
+    speakKoreanNumber(item.num, item.hangul, item.roman, () => {
+      if (!krSeqActive) return;
+      // Short crisp pause (220ms) right after each word ends -> zero drift/overlap
+      krSeqTimer = setTimeout(step, 220);
+    });
   };
 
   step();
-  krSeqTimer = setInterval(step, 1050);
 }
 
 function getKoreanMartialTerm(rawText) {
@@ -3464,5 +3528,61 @@ function androidHaptic(pattern = 18) {
     document.addEventListener("DOMContentLoaded", bindHaptics);
   } else {
     bindHaptics();
+  }
+})();
+
+
+/* =========================================================
+   v6.2.3 — SELETOR DE FOTO ANDROID & iOS (CÂMERA + GALERIA)
+   ========================================================= */
+let _activePhotoTarget = null;
+
+function openPhotoSourceModal(target) {
+  _activePhotoTarget = target; // 'workout' | 'manual' | 'tkd'
+  const modal = document.getElementById("photoSourceModal");
+  if (modal) modal.style.display = "flex";
+}
+
+function closePhotoSourceModal(e) {
+  if (e && e.target && e.target.id !== "photoSourceModal") return;
+  const modal = document.getElementById("photoSourceModal");
+  if (modal) modal.style.display = "none";
+}
+
+function triggerPhotoSource(mode) {
+  const target = _activePhotoTarget;
+  closePhotoSourceModal();
+  if (!target) return;
+
+  const inputId =
+    mode === "camera"
+      ? `${target}CameraInput`
+      : `${target}PhotoInput`;
+
+  const inputEl = document.getElementById(inputId);
+  if (inputEl) {
+    // Reset value so selecting the same file again still triggers onchange
+    inputEl.value = "";
+    inputEl.click();
+  }
+}
+
+(function bindUniversalPhotoPicker() {
+  const attach = () => {
+    document.addEventListener("click", (e) => {
+      const label = e.target.closest('label[for="workoutPhotoInput"], label[for="manualPhotoInput"], label[for="tkdPhotoInput"]');
+      if (!label) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const targetFor = label.getAttribute("for");
+      if (targetFor === "workoutPhotoInput") openPhotoSourceModal("workout");
+      else if (targetFor === "manualPhotoInput") openPhotoSourceModal("manual");
+      else if (targetFor === "tkdPhotoInput") openPhotoSourceModal("tkd");
+    }, true);
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attach);
+  } else {
+    attach();
   }
 })();
